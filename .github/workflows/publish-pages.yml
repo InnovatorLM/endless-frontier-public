@@ -36,7 +36,7 @@ jobs:
       - name: Stage the website
         run: |
           mkdir "$RUNNER_TEMP/website"
-          git archive HEAD -- index.html data-samples.html assets samples |
+          git archive HEAD -- index.html data-samples.html assets samples en |
             tar -x -C "$RUNNER_TEMP/website"
 
       - name: Upload the Pages artifact
