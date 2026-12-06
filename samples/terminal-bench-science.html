@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal-Bench Science · 无界前沿</title>
+<meta name="description" content="合并包收录 3 道返修题和 4 道新提交题。每题附题面、输入数据、环境和验收测试，并保留各批次的模型作答与评测记录。">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261206-black-grid">
+<link rel="stylesheet" href="../assets/css/edition.css?v=20261206-brand">
+<link rel="stylesheet" href="../assets/css/interiors-edition.css?v=20261206-brand">
+<link rel="icon" href="../assets/images/frontier.ico">
+<meta name="theme-color" content="#000000">
+</head>
+<body id="top" class="edition-page">
+<a class="skip-link" href="#main-content">跳到正文</a>
+<header class="site-head">
+  <div class="shell">
+    <a class="mast-brand" href="../index.html" aria-label="无界前沿首页"><span class="mast-symbol" aria-hidden="true"></span><span>无界前沿<small lang="en">Endless Frontier</small></span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href='../index.html#datasets'>数据目录</a>
+      <a href='../index.html#evaluation'>模型评测</a>
+      <a href='../index.html#updates'>更新记录</a>
+      <a href='../index.html#about'>关于我们</a>
+      <a class='nav-cta' href='../data-samples.html'>下载样例</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content" tabindex="-1">
+<section class="page-head">
+  <div class="shell">
+    <nav class="crumb" aria-label="面包屑">
+      <a href='../index.html'>无界前沿</a><span class="sep">/</span>
+      <a href='../index.html#datasets'>数据目录</a><span class="sep">/</span>
+      科学编程
+    </nav>
+    <div class="record-cover">
+    <div class="record-summary">
+    <h1>Terminal-Bench Science</h1>
+    <p class="sub">合并样例 · 7 道任务 &nbsp;·&nbsp; tbscience-merged-20261201.tar.gz</p>
+    <p class="lede">合并包收录 3 道返修题和 4 道新提交题。每题附题面、输入数据、环境和验收测试，并保留各批次的模型作答与评测记录。</p>
+    </div>
+    <div class="chips"><span>7 道任务</span><span>附模型结果</span><span>3 道返修 + 4 道新提交</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section archive-content">
+  <div class="shell split">
+    <aside class="detail-index" aria-label="任务详情">
+      <p class="label">任务详情</p>
+      <ul>
+        <li><a href="#input">数据输入</a></li>
+        <li><a href="#task">Benchmark 任务</a></li>
+        <li><a href="#grading">判分方式</a></li>
+        <li><a href="#results">归档模型结果</a></li>
+        <li><a href="#sources">来源与引用</a></li>
+      </ul>
+    </aside>
+    <div class="detail">
+      <h2 class="h2" id="input" data-reveal>数据输入</h2>
+      <p class="p-body">合并包收录 3 道返修题和 4 道新提交题。每题附题面、输入数据、环境和验收测试，并保留各批次的模型作答与评测记录。</p>
+
+      <h2 class="h2" id="task" data-reveal>Benchmark 任务</h2>
+      <p class="p-body"><b>地学 · 古环境重建</b>：重建沉积岩芯的花粉组成并预测炭屑浓度。<br><b>机械工程 · 步态与控制</b>：重建步态标记点和地面反作用力，计算执行器控制方案。<br><b>统计学 · 频谱分析</b>：预测缺失频谱与配对谱差，判别平稳性并实现傅里叶变换。<br><b>统计学 · 组合风险</b>：从股票收益推断行业、预测风险并构建投资组合。<br><b>材料科学 · GaN 衍射（返修）</b>：结合倒易空间图与相组成分析层错、极性及缺陷起始边界。<br><b>化学 · 赤铁矿光阳极（返修）</b>：分析光阳极动力学与全谱瞬态吸收，比较经验模型。<br><b>生命科学 · 转录组与群体变异（返修）</b>：整合已有 RNA 测序与群体变异观测，比较表达响应。</p>
+
+      <h2 class="h2" id="grading" data-reveal>判分方式</h2>
+      <p class="p-body">使用随包记录的整题通过结果。新提交包以各次结算记录为准，返修包以题内轨迹索引为准。</p>
+      
+
+      <h2 class="h2" id="results" data-reveal>归档模型结果</h2>
+      <p class="p-intro">数字为通过次数／已判作答次数。<span class="mono">—</span> 表示样例包未记录该模型的作答成绩。</p>
+      <div class="score-scroll"><table class="scores">
+  <thead><tr><th scope="col">任务</th><th scope="col">GPT-6.2-Astra</th><th scope="col">Qwen4-Max</th><th scope="col">Claude Opus 5.5</th></tr></thead>
+  <tbody><tr><td>地学 · 古环境重建</td><td class="z">—</td><td class="n">0/3</td><td class="n">0/3</td></tr><tr><td>机械工程 · 步态与控制</td><td class="z">—</td><td class="n">0/3</td><td class="n">0/3</td></tr><tr><td>统计学 · 频谱分析</td><td class="z">—</td><td class="n">0/3</td><td class="p">2/3</td></tr><tr><td>统计学 · 组合风险</td><td class="z">—</td><td class="n">0/3</td><td class="n">0/3</td></tr><tr><td>材料科学 · GaN 衍射（返修）</td><td class="n">0/4</td><td class="n">0/3</td><td class="z">—</td></tr><tr><td>化学 · 赤铁矿光阳极（返修）</td><td class="p">3/4</td><td class="n">0/3†</td><td class="z">—</td></tr><tr><td>生命科学 · 转录组与群体变异（返修）</td><td class="p">3/4</td><td class="n">1/5</td><td class="z">—</td></tr></tbody>
+</table></div>
+<p class="note">† 赤铁矿题的 Qwen4-Max 有 2 次自动判分和 1 次独立判定，均未通过。GaN 返修版和材料科学样例包中的 11 月 26 日版本各自保留原批次成绩。</p>
+      
+
+      <h2 class="h2" id="sources" data-reveal>来源与引用</h2>
+      <dl class="rows">
+        <div class="row"><dt>样例包</dt><dd class="v"><b>tbscience-merged-20261201.tar.gz</b> · 3.99 GB</dd></div>
+        <div class="row"><dt>包内资料</dt><dd class="v"><span class="mono">README.md</span> · <span class="mono">trajectories/index.json</span> · <span class="mono">runN/result.json</span> · <span class="mono">verifier/reward.txt</span></dd></div>
+        <div class="row"><dt>引用</dt><dd class="v"><a href="https://doi.org/10.5281/zenodo.22110253" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">基准数据集（DOI）</a> · <a href="https://hub.harborframework.com/datasets/terminal-bench-science/terminal-bench-science/latest" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Harbor Hub 数据集</a> · <a href="https://doi.org/10.1063/5.0334930" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">GaN 参考论文</a> · <a href="https://doi.org/10.6084/m9.figshare.33075917.v1" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">赤铁矿数据集</a> · <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE148774" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">RNA 测序数据（GEO）</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-foot">
+  <div class="shell footer-inner">
+    <div class="footer-identity">
+      <a class="mast-brand" href="../index.html" aria-label="无界前沿首页"><span class="frontier-mark" aria-hidden="true"></span><span>无界前沿<small lang="en">Endless Frontier</small></span></a>
+      <small class="footer-copyright">© 2026 无界前沿（上海）科技有限公司 · 数据样例目录</small>
+    </div>
+    <nav class="footer-nav" aria-label="页脚导航">
+      <a href="../index.html#datasets">数据目录</a>
+      <a href="../index.html#evaluation">模型评测</a>
+      <a href="../index.html#updates">更新记录</a>
+      <a id="about" href="../index.html#about">关于我们</a>
+      <a href="../data-samples.html">下载样例</a>
+    </nav>
+    <a class="footer-top" href="#top" aria-label="返回顶部" title="返回顶部"><span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+<script src="../assets/js/site.js?v=20261205b" defer></script>
+
+<script src="../assets/js/scroll-motion.js" defer></script>
+</body>
+</html>

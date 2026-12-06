@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>单细胞分析 · 无界前沿</title>
+<meta name="description" content="002171 使用小鼠乳腺肿瘤单细胞 UMI 计数矩阵，考查模型能否在高丰度转录本的影响下估计稳健的逐细胞缩放因子。">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261206-black-grid">
+<link rel="stylesheet" href="../assets/css/edition.css?v=20261206-brand">
+<link rel="stylesheet" href="../assets/css/interiors-edition.css?v=20261206-brand">
+<link rel="icon" href="../assets/images/frontier.ico">
+<meta name="theme-color" content="#000000">
+</head>
+<body id="top" class="edition-page">
+<a class="skip-link" href="#main-content">跳到正文</a>
+<header class="site-head">
+  <div class="shell">
+    <a class="mast-brand" href="../index.html" aria-label="无界前沿首页"><span class="mast-symbol" aria-hidden="true"></span><span>无界前沿<small lang="en">Endless Frontier</small></span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href='../index.html#datasets'>数据目录</a>
+      <a href='../index.html#evaluation'>模型评测</a>
+      <a href='../index.html#updates'>更新记录</a>
+      <a href='../index.html#about'>关于我们</a>
+      <a class='nav-cta' href='../data-samples.html'>下载样例</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content" tabindex="-1">
+<section class="page-head">
+  <div class="shell">
+    <nav class="crumb" aria-label="面包屑">
+      <a href='../index.html'>无界前沿</a><span class="sep">/</span>
+      <a href='../index.html#datasets'>数据目录</a><span class="sep">/</span>
+      生命科学
+    </nav>
+    <div class="record-cover">
+    <div class="record-summary">
+    <h1>单细胞分析</h1>
+    <p class="sub">002171 · 逐细胞归一化 &nbsp;·&nbsp; single-cell-demo-20261201.tar.gz</p>
+    <p class="lede">002171 使用小鼠乳腺肿瘤单细胞 UMI 计数矩阵，考查模型能否在高丰度转录本的影响下估计稳健的逐细胞缩放因子。</p>
+    </div>
+    <div class="chips"><span>1 道任务</span><span>附模型结果</span><span>补复算脚本</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section archive-content">
+  <div class="shell split">
+    <aside class="detail-index" aria-label="任务详情">
+      <p class="label">任务详情</p>
+      <ul>
+        <li><a href="#input">数据输入</a></li>
+        <li><a href="#task">Benchmark 任务</a></li>
+        <li><a href="#grading">判分方式</a></li>
+        <li><a href="#results">归档模型结果</a></li>
+        <li><a href="#sources">来源与引用</a></li>
+      </ul>
+    </aside>
+    <div class="detail">
+      <h2 class="h2" id="input" data-reveal>数据输入</h2>
+      <p class="p-body">输入是一份小鼠乳腺肿瘤的原始单细胞 UMI 计数矩阵。各细胞测序深度和高丰度转录本占比差异明显。</p>
+
+      <h2 class="h2" id="task" data-reveal>Benchmark 任务</h2>
+      <p class="p-body">002171 要求为每个细胞提交可比较的缩放因子，并说明特征选择如何减轻少数高丰度转录本对归一化的影响。</p>
+
+      <h2 class="h2" id="grading" data-reveal>判分方式</h2>
+      <p class="p-body">独立判题环境按整题通过与否计分。</p>
+      <dl class="rows rows-tight"><div class="row"><dt>修复记录</dt><dd class="v">12 月 1 日修复版已补参考答案、Oracle 入口和复算脚本。</dd></div></dl>
+
+      <h2 class="h2" id="results" data-reveal>归档模型结果</h2>
+      <p class="p-intro">数字为通过次数／已判作答次数。<span class="mono">—</span> 表示样例包未记录该模型的作答成绩。</p>
+      <div class="score-scroll"><table class="scores">
+  <thead><tr><th scope="col">任务</th><th scope="col">GPT-6.2-Astra</th></tr></thead>
+  <tbody><tr><td>002171 · 逐细胞归一化</td><td class="n">0/4</td></tr></tbody>
+</table></div>
+<p class="note">采用 GPT-6.2-Astra 的 max 配置。</p>
+      
+
+      <h2 class="h2" id="sources" data-reveal>来源与引用</h2>
+      <dl class="rows">
+        <div class="row"><dt>样例包</dt><dd class="v"><b>single-cell-demo-20261201.tar.gz</b> · 285 MB</dd></div>
+        <div class="row"><dt>包内资料</dt><dd class="v"><span class="mono">README.md</span> · <span class="mono">002171/instruction.md</span> · <span class="mono">002171/solution/README.md</span></dd></div>
+        
+      </dl>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-foot">
+  <div class="shell footer-inner">
+    <div class="footer-identity">
+      <a class="mast-brand" href="../index.html" aria-label="无界前沿首页"><span class="frontier-mark" aria-hidden="true"></span><span>无界前沿<small lang="en">Endless Frontier</small></span></a>
+      <small class="footer-copyright">© 2026 无界前沿（上海）科技有限公司 · 数据样例目录</small>
+    </div>
+    <nav class="footer-nav" aria-label="页脚导航">
+      <a href="../index.html#datasets">数据目录</a>
+      <a href="../index.html#evaluation">模型评测</a>
+      <a href="../index.html#updates">更新记录</a>
+      <a id="about" href="../index.html#about">关于我们</a>
+      <a href="../data-samples.html">下载样例</a>
+    </nav>
+    <a class="footer-top" href="#top" aria-label="返回顶部" title="返回顶部"><span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+<script src="../assets/js/site.js?v=20261205b" defer></script>
+
+<script src="../assets/js/scroll-motion.js" defer></script>
+</body>
+</html>

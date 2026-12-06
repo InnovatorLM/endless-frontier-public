@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Last Exam · 无界前沿</title>
+<meta name="description" content="五道 FreeCAD 整机题基于 Jens Dyvik / Fabricatable Machines 的 Humphrey2 原工程改编，包含装配输入与评分材料。">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261206-black-grid">
+<link rel="stylesheet" href="../assets/css/edition.css?v=20261206-brand">
+<link rel="stylesheet" href="../assets/css/interiors-edition.css?v=20261206-brand">
+<link rel="icon" href="../assets/images/frontier.ico">
+<meta name="theme-color" content="#000000">
+</head>
+<body id="top" class="edition-page">
+<a class="skip-link" href="#main-content">跳到正文</a>
+<header class="site-head">
+  <div class="shell">
+    <a class="mast-brand" href="../index.html" aria-label="无界前沿首页"><span class="mast-symbol" aria-hidden="true"></span><span>无界前沿<small lang="en">Endless Frontier</small></span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href='../index.html#datasets'>数据目录</a>
+      <a href='../index.html#evaluation'>模型评测</a>
+      <a href='../index.html#updates'>更新记录</a>
+      <a href='../index.html#about'>关于我们</a>
+      <a class='nav-cta' href='../data-samples.html'>下载样例</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content" tabindex="-1">
+<section class="page-head">
+  <div class="shell">
+    <nav class="crumb" aria-label="面包屑">
+      <a href='../index.html'>无界前沿</a><span class="sep">/</span>
+      <a href='../index.html#datasets'>数据目录</a><span class="sep">/</span>
+      工程设计
+    </nav>
+    <div class="record-cover">
+    <div class="record-summary">
+    <h1>Agent Last Exam</h1>
+    <p class="sub">5 道 FreeCAD 整机题 &nbsp;·&nbsp; ALE-harbor-1114.zip</p>
+    <p class="lede">五道 FreeCAD 整机题基于 Jens Dyvik / Fabricatable Machines 的 Humphrey2 原工程改编，包含装配输入与评分材料。</p>
+    </div>
+    <div class="chips"><span>5 道任务</span><span>可在线预览</span><span>暂无成绩</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section archive-content">
+  <div class="shell split">
+    <aside class="detail-index" aria-label="任务详情">
+      <p class="label">任务详情</p>
+      <ul>
+        <li><a href="#input">数据输入</a></li>
+        <li><a href="#task">Benchmark 任务</a></li>
+        <li><a href="#grading">判分方式</a></li>
+        <li><a href="#results">归档模型结果</a></li>
+        <li><a href="#sources">来源与引用</a></li>
+      </ul>
+    </aside>
+    <div class="detail">
+      <h2 class="h2" id="input" data-reveal>数据输入</h2>
+      <p class="p-body">ALE 样例为 Harbor 格式，包含 5 道 Windows / FreeCAD 整机工程题。每题包含 <b>64 组物理组件</b>、<b>6 组公开设计配置</b>和 <b>9 个运动采样</b>。</p>
+
+      <h2 class="h2" id="task" data-reveal>Benchmark 任务</h2>
+      <p class="p-body">覆盖宽幅床身扩展、高净空改型、主轴接口换型、紧凑机型改型和扩容整机合版。模型在 GUI 中完成装配，并提交 FreeCAD 原生模型、STEP、BOM 与检验表。</p>
+
+      <h2 class="h2" id="grading" data-reveal>判分方式</h2>
+      <p class="p-body">评分维度涵盖结构、接口、设计变更传递、运动与交付文件。总分至少为 0.90 且所有关键项通过时，整题通过。</p>
+      <dl class="rows rows-tight"><div class="row"><dt>权重</dt><dd class="v">结构 0.15 · 接口 0.25 · 设计变更传递 0.30 · 运动 0.20 · 交付文件 0.10</dd></div><div class="row"><dt>环境</dt><dd class="v">Windows 虚拟机 + FreeCAD 0.20.2，8 vCPU / 16 GB。Agent 时限 4 小时，判分器时限 10800 秒。</dd></div></dl>
+
+      <h2 class="h2" id="results" data-reveal>归档模型结果</h2>
+      <p class="p-intro">数字为通过次数／已判作答次数。<span class="mono">—</span> 表示样例包未记录该模型的作答成绩。</p>
+      <div class="score-scroll"><table class="scores">
+  <thead><tr><th scope="col">任务</th><th scope="col">状态</th></tr></thead>
+  <tbody><tr><td>assembly_005 · 宽幅床身扩展与双侧传动整机重建</td><td class="z">待评测</td></tr><tr><td>assembly_006 · 高净空改型与龙门—Z轴联动恢复</td><td class="z">待评测</td></tr><tr><td>assembly_007 · 主轴接口换型与 X/Z 夹持组件联合修复</td><td class="z">待评测</td></tr><tr><td>assembly_008 · 紧凑机型改型与多版本零件工作区整合</td><td class="z">待评测</td></tr><tr><td>assembly_009 · 扩容整机多子装配合版与传动联调</td><td class="z">待评测</td></tr></tbody>
+</table></div>
+<p class="note">该样例包暂无作答模型成绩。</p>
+      
+      <h3 class="h3" data-reveal>整机几何，直接读自 STEP</h3>
+      <p class="p-intro">
+        下面五台机器的线框不是示意图，而是从各题参考解 <span class="mono">solution/gold/machine.step</span>（单台约 31 MB）中逐条解析出的 <span class="mono">CARTESIAN_POINT → VERTEX_POINT → EDGE_CURVE</span>。为避免公开可复用的答案几何，预览已统一吸附到 5 mm 网格。
+      </p>
+      <div class="tabs" id="cad-tabs" role="tablist" aria-label="选择装配模型">
+        <button type="button" role="tab" aria-selected="true" id="cad-tab-5" aria-controls="cad" tabindex="0" data-idx="5" data-name="assembly_005 · 宽幅床身扩展与双侧传动整机重建">assembly_005</button>
+        <button type="button" role="tab" aria-selected="false" id="cad-tab-6" aria-controls="cad" tabindex="-1" data-idx="6" data-name="assembly_006 · 高净空改型与龙门—Z轴联动恢复">assembly_006</button>
+        <button type="button" role="tab" aria-selected="false" id="cad-tab-7" aria-controls="cad" tabindex="-1" data-idx="7" data-name="assembly_007 · 主轴接口换型与 X/Z 夹持组件联合修复">assembly_007</button>
+        <button type="button" role="tab" aria-selected="false" id="cad-tab-8" aria-controls="cad" tabindex="-1" data-idx="8" data-name="assembly_008 · 紧凑机型改型与多版本零件工作区整合">assembly_008</button>
+        <button type="button" role="tab" aria-selected="false" id="cad-tab-9" aria-controls="cad" tabindex="-1" data-idx="9" data-name="assembly_009 · 扩容整机多子装配合版与传动联调">assembly_009</button>
+      </div>
+      <div class="stage" id="cad" role="tabpanel" aria-labelledby="cad-tab-5" data-base="../assets/data/">
+        <canvas role="img" aria-label="FreeCAD 整机线框预览，可拖动旋转"></canvas>
+        <div class="stage-bar">
+          <span data-cad-readout role="status">读取模型中…</span>
+          <span>拖动旋转 · Ctrl + 滚轮缩放 · 双击复位</span>
+          <div class="cad-tools" role="group" aria-label="调整模型视角">
+            <button type="button" data-cad-view="left">左转</button>
+            <button type="button" data-cad-view="right">右转</button>
+            <button type="button" data-cad-view="up">俯视</button>
+            <button type="button" data-cad-view="down">平视</button>
+            <button type="button" data-cad-view="out" aria-label="缩小模型">−</button>
+            <button type="button" data-cad-view="in" aria-label="放大模型">+</button>
+            <button type="button" data-cad-view="reset">复位</button>
+            <button type="button" data-cad-view="spin" aria-pressed="false">自动旋转</button>
+          </div>
+        </div>
+      </div>
+      <p class="note" id="cad-name">assembly_005 · 宽幅床身扩展与双侧传动整机重建</p>
+
+
+      <h2 class="h2" id="sources" data-reveal>来源与引用</h2>
+      <dl class="rows">
+        <div class="row"><dt>样例包</dt><dd class="v"><b>ALE-harbor-1114.zip</b> · 1.00 GB</dd></div>
+        <div class="row"><dt>包内资料</dt><dd class="v"><span class="mono">gui-bench-five-harbor/README.md</span> · <span class="mono">各题 environment/input/ATTRIBUTION.md</span> · <span class="mono">各题 solution/gold/machine.step</span></dd></div>
+        <div class="row"><dt>引用</dt><dd class="v"><a href="https://cdn.jsdelivr.net/gh/Fabricatable-Machines/Humphrey2@master/README.md" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Humphrey2 原工程说明</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">CC BY-SA 4.0</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-foot">
+  <div class="shell footer-inner">
+    <div class="footer-identity">
+      <a class="mast-brand" href="../index.html" aria-label="无界前沿首页"><span class="frontier-mark" aria-hidden="true"></span><span>无界前沿<small lang="en">Endless Frontier</small></span></a>
+      <small class="footer-copyright">© 2026 无界前沿（上海）科技有限公司 · 数据样例目录</small>
+    </div>
+    <nav class="footer-nav" aria-label="页脚导航">
+      <a href="../index.html#datasets">数据目录</a>
+      <a href="../index.html#evaluation">模型评测</a>
+      <a href="../index.html#updates">更新记录</a>
+      <a id="about" href="../index.html#about">关于我们</a>
+      <a href="../data-samples.html">下载样例</a>
+    </nav>
+    <a class="footer-top" href="#top" aria-label="返回顶部" title="返回顶部"><span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+<script src="../assets/js/site.js?v=20261205b" defer></script>
+<script src="../assets/js/viewer.js?v=20261204" defer></script>
+<script src="../assets/js/scroll-motion.js" defer></script>
+</body>
+</html>

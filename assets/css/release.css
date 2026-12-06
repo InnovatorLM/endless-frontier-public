@@ -1,0 +1,53 @@
+html:has(#updates:target) { scroll-behavior: auto; }
+
+.release-log {
+  background: var(--bg);
+}
+.release-entry {
+  display: grid;
+  grid-template-columns: minmax(140px, 205px) minmax(0, 1fr);
+  column-gap: clamp(28px, 3.5vw, 60px);
+  padding-block: clamp(22px, 2.2vw, 32px);
+  border-top: 1px solid var(--line);
+}
+.release-entry:last-child { padding-bottom: 0; }
+.release-entry time {
+  padding-top: .3em;
+  color: var(--muted);
+  font: 400 .875rem/1.5 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.release-entry h3 {
+  margin: 0;
+  color: var(--heading);
+  font-size: clamp(1.2rem, 1.65vw, 1.5rem);
+  font-family: var(--display-sans);
+  font-weight: 550;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+.release-entry ul {
+  display: grid;
+  gap: .55rem;
+  margin: .85rem 0 0;
+  padding-inline-start: 1.2em;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.75;
+  list-style: disc outside;
+}
+.release-entry li::marker { color: var(--faint); }
+.release-entry strong { color: var(--text); font-weight: 650; }
+.release-entry a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .23em;
+}
+.release-entry li > a { color: var(--accent); white-space: nowrap; }
+.release-entry strong a { text-decoration-color: var(--faint); }
+.release-entry a:is(:hover, :focus-visible) { color: var(--accent-hover); text-decoration-color: currentColor; }
+
+@media (max-width: 760px) {
+  .release-entry { grid-template-columns: minmax(0, 1fr); row-gap: 9px; }
+  .release-entry time { padding-top: 0; }
+}
