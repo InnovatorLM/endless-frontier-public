@@ -14,8 +14,8 @@
 <link rel="stylesheet" href="../assets/css/release.css?v=20261207-history">
 <link rel="stylesheet" href="../assets/css/edition.css?v=20261207-mark">
 <link rel="stylesheet" href="../assets/css/frontier-home.css?v=20261207-difficulty">
-<link rel="stylesheet" href="../assets/css/catalog-evaluation.css?v=20261207-order">
-<link rel="stylesheet" href="../assets/css/science-tree.css?v=20261207-tree">
+<link rel="stylesheet" href="../assets/css/catalog-evaluation.css?v=20261207-disciplines">
+<link rel="stylesheet" href="../assets/css/science-tree.css?v=20261207-disciplines">
 </head>
 <body id="top" class="home">
 
@@ -90,7 +90,7 @@
       <nav class="catalog-nav" aria-label="Browse by field">
         <a class="catalog-nav-all" data-catalog-link href="#catalog-results" aria-current="true">All data categories<span>17</span></a>
         <div class="catalog-nav-group">
-          <a class="catalog-nav-family" data-catalog-link href="#catalog-ai4science">AI4Science<span>12</span></a>
+          <a class="catalog-nav-family" data-catalog-link href="#catalog-ai4science">AI for Science<span>12</span></a>
           <div class="catalog-nav-options">
             <a data-catalog-link href="#m-code">Scientific computing<span>1</span></a>
             <a data-catalog-link href="#m-math">Mathematics and physics<span>2</span></a>
@@ -114,13 +114,9 @@
         </div>
       </nav>
       <div class="catalog-results" id="catalog-results">
-        <div data-catalog-all hidden>
-          <div class="catalog-column-heads" aria-hidden="true"><span>Sample</span><span>Benchmark</span><span>Sample tasks and pass rates</span></div>
-          <ul class="catalog-entries" data-stagger></ul>
-        </div>
         <section class="catalog-family" id="catalog-ai4science" data-catalog-family aria-labelledby="catalog-ai4science-title">
           <header class="catalog-family-heading" data-reveal>
-            <div><h3 id="catalog-ai4science-title">AI4Science</h3><span>Scientific research</span></div>
+            <div><h3 id="catalog-ai4science-title">AI for Science</h3></div>
             <p data-catalog-subtotal>12 sample packs · 17 tasks</p>
           </header>
           <div class="catalog-column-heads" aria-hidden="true"><span>Sample pack</span><span>Benchmark</span><span>Sample tasks and pass rates</span></div>
@@ -232,7 +228,7 @@
         </section>
         <section class="catalog-family" id="catalog-general" data-catalog-family aria-labelledby="catalog-general-title">
           <header class="catalog-family-heading" data-reveal>
-            <div><h3 id="catalog-general-title">General Tasks</h3><span>General-purpose tasks</span></div>
+            <div><h3 id="catalog-general-title">General Tasks</h3></div>
             <p data-catalog-subtotal>5 sample packs · 13 tasks</p>
           </header>
           <div class="catalog-column-heads" aria-hidden="true"><span>Sample pack</span><span>Benchmark</span><span>Sample tasks and pass rates</span></div>
@@ -296,68 +292,363 @@
   <div class="shell">
     <header class="science-tree-heading">
       <h2 id="science-tree-title">Science data tree</h2>
-      <p>Select a discipline to explore the AI4Science samples available in the catalog.</p>
+      <p>Explore broad fields, disciplines, subdisciplines, and research topics. Lit branches lead to published samples.</p>
     </header>
-    <div class="science-tree" data-science-tree="AI4Science">
+    <div class="science-tree" data-science-tree="Science">
       <div class="science-tree-stage" hidden>
         <div class="science-tree-tools">
-          <span class="science-tree-legend">Samples available</span>
+          <span class="science-tree-legend">Published samples</span>
           <button class="science-tree-replay" type="button" hidden>Replay growth</button>
         </div>
-        <svg class="science-tree-graphic" viewBox="0 0 860 500" role="group" aria-label="AI4Science disciplines and available data samples"></svg>
+        <svg class="science-tree-graphic" viewBox="0 0 860 550" role="group" aria-label="Science disciplines and data samples"></svg>
+        <nav class="science-tree-trail" aria-label="Science tree path"></nav>
       </div>
       <div class="science-tree-panel">
-        <details name="science-tree-branches" data-tree-branch open>
-          <summary>Natural sciences</summary>
-          <ul class="science-tree-fields">
-            <li data-tree-field data-tree-label="Math and physics"><h3>Mathematics and physics</h3>
-              <p><a data-tree-sample href="samples/horizonmath.html">HorizonMath</a> · <a data-tree-sample href="samples/arxivmath.html">ArXivMath</a></p></li>
-            <li data-tree-field><h3>Chemistry</h3>
-              <p><a data-tree-sample href="samples/chemistry.html">Chemistry</a></p></li>
-            <li data-tree-field><h3>Bioinformatics</h3>
-              <p><a data-tree-sample href="samples/biomystery.html">BioMystery</a> · <a data-tree-sample href="samples/biominibench.html">BiominiBench</a> · <a data-tree-sample href="samples/single-cell.html">Single-cell analysis</a> · <a data-tree-sample href="samples/spatial.html">Spatial transcriptomics</a></p></li>
-            <li data-tree-field><h3>Earth science</h3>
-              <p>No dedicated sample pack has been published for this field.</p></li>
-          </ul>
-        </details>
-        <details name="science-tree-branches" data-tree-branch>
-          <summary>Engineering</summary>
-          <ul class="science-tree-fields">
-            <li data-tree-field data-tree-label="Materials"><h3>Materials science and engineering</h3>
-              <p><a data-tree-sample href="samples/materials.html">Materials science</a></p></li>
-            <li data-tree-field data-tree-label="Mechanics"><h3>Mechanical engineering</h3>
-              <p>No dedicated sample pack has been published for this field.</p></li>
-          </ul>
-        </details>
-        <details name="science-tree-branches" data-tree-branch>
-          <summary>Medicine</summary>
-          <ul class="science-tree-fields">
-            <li data-tree-field data-tree-label="Pharmacy"><h3>Pharmaceutical sciences</h3>
-              <p><a data-tree-sample href="samples/drug.html">Drug discovery</a></p></li>
-            <li data-tree-field><h3>Immunology</h3>
-              <p><a href="#antibody-design" data-catalog-shortcut>Antibody design · In development</a></p></li>
-          </ul>
-        </details>
-        <details name="science-tree-branches" data-tree-branch>
-          <summary>Agriculture</summary>
-          <ul class="science-tree-fields">
-            <li data-tree-field><h3>Crop science</h3>
-              <p>No dedicated sample pack has been published for this field.</p></li>
-            <li data-tree-field><h3>Plant protection</h3>
-              <p>No dedicated sample pack has been published for this field.</p></li>
-          </ul>
-        </details>
-        <details name="science-tree-branches" data-tree-branch>
-          <summary>Interdisciplinary</summary>
-          <ul class="science-tree-fields">
-            <li data-tree-field><h3>Scientific computing</h3>
-              <p><a data-tree-sample href="samples/terminal-bench-science.html">Terminal-Bench Science</a></p></li>
-            <li data-tree-field data-tree-label="Scientific reasoning"><h3>Expert scientific reasoning</h3>
-              <p><a data-tree-sample href="samples/hle-diamond.html">HLE-Diamond</a></p></li>
-            <li data-tree-field data-tree-label="Experiments"><h3>Experimental prediction</h3>
-              <p><a data-tree-sample href="samples/wetlab.html">Science Prediction Universe</a></p></li>
-          </ul>
-        </details>
+        <h3>Browse disciplines</h3>
+        <div data-tree-children>
+          <details data-tree-node name="science-tree-1">
+            <summary>Natural sciences</summary>
+            <div class="science-tree-children" data-tree-children>
+              <details data-tree-node>
+                <summary>Mathematics</summary>
+                <div class="science-tree-children" data-tree-children>
+                  <details data-tree-node>
+                    <summary>Pure mathematics</summary>
+                    <div class="science-tree-children" data-tree-children>
+                      <details data-tree-node>
+                        <summary>Differential equations and homology</summary>
+                        <div class="science-tree-children">
+                          <p class="science-tree-field-note"><a href="samples/arxivmath.html" data-tree-sample>ArXivMath</a></p>
+                        </div>
+                      </details>
+                    </div>
+                  </details>
+                  <details data-tree-node>
+                    <summary>Applied mathematics</summary>
+                    <div class="science-tree-children" data-tree-children>
+                      <details data-tree-node>
+                        <summary>Open research problems</summary>
+                        <div class="science-tree-children">
+                          <p class="science-tree-field-note"><a href="samples/horizonmath.html" data-tree-sample>HorizonMath</a></p>
+                        </div>
+                      </details>
+                    </div>
+                  </details>
+                  <details data-tree-node>
+                    <summary>Computational mathematics</summary>
+                    <div class="science-tree-children">
+                      <p class="science-tree-field-note">No dedicated sample pack has been published for this field.</p>
+                    </div>
+                  </details>
+                </div>
+              </details>
+              <details data-tree-node>
+                <summary>Physics</summary>
+                <div class="science-tree-children" data-tree-children>
+                  <details data-tree-node>
+                    <summary>Theoretical physics</summary>
+                    <div class="science-tree-children">
+                      <p class="science-tree-field-note">No dedicated sample pack has been published for this field.</p>
+                    </div>
+                  </details>
+                  <details data-tree-node>
+                    <summary>Condensed matter</summary>
+                    <div class="science-tree-children">
+                      <p class="science-tree-field-note">No dedicated sample pack has been published for this field.</p>
+                    </div>
+                  </details>
+                </div>
+              </details>
+              <details data-tree-node>
+                <summary>Chemistry</summary>
+                <div class="science-tree-children" data-tree-children>
+                  <details data-tree-node>
+                    <summary>Analytical chemistry</summary>
+                    <div class="science-tree-children" data-tree-children>
+                      <details data-tree-node>
+                        <summary>Spectroscopy and mass balance</summary>
+                        <div class="science-tree-children">
+                          <p class="science-tree-field-note"><a href="samples/chemistry.html" data-tree-sample>Chemistry sample</a></p>
+                        </div>
+                      </details>
+                    </div>
+                  </details>
+                  <details data-tree-node>
+                    <summary>Polymer chemistry</summary>
+                    <div class="science-tree-children">
+                      <p class="science-tree-field-note">No dedicated sample pack has been published for this field.</p>
+                    </div>
+                  </details>
+                </div>
+              </details>
+              <details data-tree-node>
+                <summary>Biology</summary>
+                <div class="science-tree-children" data-tree-children>
+                  <details data-tree-node>
+                    <summary>Bioinformatics</summary>
+                    <div class="science-tree-children" data-tree-children>
+                      <details data-tree-node>
+                        <summary>Genetic variant analysis</summary>
+                        <div class="science-tree-children">
+                          <p class="science-tree-field-note"><a href="samples/biomystery.html" data-tree-sample>BioMystery</a></p>
+                        </div>
+                      </details>
+                      <details data-tree-node>
+                        <summary>Cortical cell typing</summary>
+                        <div class="science-tree-children">
+                          <p class="science-tree-field-note"><a href="samples/biominibench.html" data-tree-sample>BiominiBench</a></p>
+                        </div>
+                      </details>
+                      <details data-tree-node>
+                        <summary>Single-cell analysis</summary>
+                        <div class="science-tree-children">
+                          <p class="science-tree-field-note"><a href="samples/single-cell.html" data-tree-sample>Single-cell analysis sample</a></p>
+                        </div>
+                      </details>
+                      <details data-tree-node>
+                        <summary>Spatial transcriptomics</summary>
+                        <div class="science-tree-children">
+                          <p class="science-tree-field-note"><a href="samples/spatial.html" data-tree-sample>Spatial transcriptomics sample</a></p>
+                        </div>
+                      </details>
+                    </div>
+                  </details>
+                  <details data-tree-node>
+                    <summary>Cell biology</summary>
+                    <div class="science-tree-children">
+                      <p class="science-tree-field-note">No dedicated sample pack has been published for this field.</p>
+                    </div>
+                  </details>
+                </div>
+              </details>
+              <details data-tree-node>
+                <summary>Earth sciences</summary>
+                <div class="science-tree-children" data-tree-children>
+                  <details data-tree-node>
+                    <summary>Geology</summary>
+                    <div class="science-tree-children">
+                      <p class="science-tree-field-note">No dedicated sample pack has been published for this field.</p>
+                    </div>
+                  </details>
+                  <details data-tree-node>
+                    <summary>Geophysics</summary>
+                    <div class="science-tree-children">
+                      <p class="science-tree-field-note">No dedicated sample pack has been published for this field.</p>
+                    </div>
+                  </details>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details data-tree-node name="science-tree-1">
+            <summary>Engineering</summary>
+            <div class="science-tree-children" data-tree-children>
+              <details data-tree-node>
+                <summary>Computer science</summary>
+                <div class="science-tree-children" data-tree-children>
+                  <details data-tree-node>
+                    <summary>Computing applications</summary>
+                    <div class="science-tree-children" data-tree-children>
+                      <details data-tree-node>
+                        <summary>Scientific workflows</summary>
+                        <div class="science-tree-children">
+                          <p class="science-tree-field-note"><a href="samples/terminal-bench-science.html" data-tree-sample>Terminal-Bench Science</a></p>
+                        </div>
+                      </details>
+                    </div>
+                  </details>
+                  <details data-tree-node>
+                    <summary>Software and theory</summary>
+                    <div class="science-tree-children">
+                      <p class="science-tree-field-note">No dedicated sample pack has been published for this field.</p>
+                    </div>
+                  </details>
+                </div>
+              </details>
+              <details data-tree-node>
+                <summary>Materials science</summary>
+                <div class="science-tree-children" data-tree-children>
+                  <details data-tree-node>
+                    <summary>Materials physics and chemistry</summary>
+                    <div class="science-tree-children" data-tree-children>
+                      <details data-tree-node>
+                        <summary>GaN film diffraction</summary>
+                        <div class="science-tree-children">
+                          <p class="science-tree-field-note"><a href="samples/materials.html" data-tree-sample>Materials science sample</a></p>
+                        </div>
+                      </details>
+                    </div>
+                  </details>
+                  <details data-tree-node>
+                    <summary>Materials processing</summary>
+                    <div class="science-tree-children">
+                      <p class="science-tree-field-note">No dedicated sample pack has been published for this field.</p>
+                    </div>
+                  </details>
+                </div>
+              </details>
+              <details data-tree-node>
+                <summary>Mechanical engineering</summary>
+                <div class="science-tree-children" data-tree-children>
+                  <details data-tree-node>
+                    <summary>Mechanical design</summary>
+                    <div class="science-tree-children">
+                      <p class="science-tree-field-note">No dedicated sample pack has been published for this field.</p>
+                    </div>
+                  </details>
+                  <details data-tree-node>
+                    <summary>Manufacturing automation</summary>
+                    <div class="science-tree-children">
+                      <p class="science-tree-field-note">No dedicated sample pack has been published for this field.</p>
+                    </div>
+                  </details>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details data-tree-node name="science-tree-1">
+            <summary>Medicine</summary>
+            <div class="science-tree-children" data-tree-children>
+              <details data-tree-node>
+                <summary>Pharmaceutical sciences</summary>
+                <div class="science-tree-children" data-tree-children>
+                  <details data-tree-node>
+                    <summary>Medicinal chemistry</summary>
+                    <div class="science-tree-children" data-tree-children>
+                      <details data-tree-node>
+                        <summary>Lead optimization</summary>
+                        <div class="science-tree-children">
+                          <p class="science-tree-field-note"><a href="samples/drug.html" data-tree-sample>Drug discovery sample</a></p>
+                        </div>
+                      </details>
+                    </div>
+                  </details>
+                  <details data-tree-node>
+                    <summary>Pharmacology</summary>
+                    <div class="science-tree-children">
+                      <p class="science-tree-field-note">No dedicated sample pack has been published for this field.</p>
+                    </div>
+                  </details>
+                </div>
+              </details>
+              <details data-tree-node>
+                <summary>Basic medicine</summary>
+                <div class="science-tree-children" data-tree-children>
+                  <details data-tree-node>
+                    <summary>Immunology</summary>
+                    <div class="science-tree-children" data-tree-children>
+                      <details data-tree-node>
+                        <summary>Antibody design</summary>
+                        <div class="science-tree-children">
+                          <p class="science-tree-field-note"><a href="#antibody-design" data-catalog-shortcut>Antibody design · In development</a></p>
+                        </div>
+                      </details>
+                    </div>
+                  </details>
+                  <details data-tree-node>
+                    <summary>Physiology</summary>
+                    <div class="science-tree-children">
+                      <p class="science-tree-field-note">No dedicated sample pack has been published for this field.</p>
+                    </div>
+                  </details>
+                </div>
+              </details>
+              <details data-tree-node>
+                <summary>Clinical medicine</summary>
+                <div class="science-tree-children" data-tree-children>
+                  <details data-tree-node>
+                    <summary>Medical imaging</summary>
+                    <div class="science-tree-children">
+                      <p class="science-tree-field-note">No dedicated sample pack has been published for this field.</p>
+                    </div>
+                  </details>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details data-tree-node name="science-tree-1">
+            <summary>Agriculture</summary>
+            <div class="science-tree-children" data-tree-children>
+              <details data-tree-node>
+                <summary>Crop science</summary>
+                <div class="science-tree-children" data-tree-children>
+                  <details data-tree-node>
+                    <summary>Crop genetics and breeding</summary>
+                    <div class="science-tree-children">
+                      <p class="science-tree-field-note">No dedicated sample pack has been published for this field.</p>
+                    </div>
+                  </details>
+                  <details data-tree-node>
+                    <summary>Crop cultivation</summary>
+                    <div class="science-tree-children">
+                      <p class="science-tree-field-note">No dedicated sample pack has been published for this field.</p>
+                    </div>
+                  </details>
+                </div>
+              </details>
+              <details data-tree-node>
+                <summary>Plant protection</summary>
+                <div class="science-tree-children" data-tree-children>
+                  <details data-tree-node>
+                    <summary>Plant pathology</summary>
+                    <div class="science-tree-children">
+                      <p class="science-tree-field-note">No dedicated sample pack has been published for this field.</p>
+                    </div>
+                  </details>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details data-tree-node name="science-tree-1">
+            <summary>Interdisciplinary</summary>
+            <div class="science-tree-children" data-tree-children>
+              <details data-tree-node>
+                <summary>Intelligent science</summary>
+                <div class="science-tree-children" data-tree-children>
+                  <details data-tree-node>
+                    <summary>Machine learning</summary>
+                    <div class="science-tree-children">
+                      <p class="science-tree-field-note">No dedicated sample pack has been published for this field.</p>
+                    </div>
+                  </details>
+                  <details data-tree-node>
+                    <summary>Embodied intelligence</summary>
+                    <div class="science-tree-children">
+                      <p class="science-tree-field-note">No dedicated sample pack has been published for this field.</p>
+                    </div>
+                  </details>
+                </div>
+              </details>
+              <details data-tree-node>
+                <summary>Cross-disciplinary research</summary>
+                <div class="science-tree-children" data-tree-children>
+                  <details data-tree-node>
+                    <summary>Scientific reasoning</summary>
+                    <div class="science-tree-children" data-tree-children>
+                      <details data-tree-node>
+                        <summary>Expert scientific questions</summary>
+                        <div class="science-tree-children">
+                          <p class="science-tree-field-note"><a href="samples/hle-diamond.html" data-tree-sample>HLE-Diamond</a></p>
+                        </div>
+                      </details>
+                    </div>
+                  </details>
+                  <details data-tree-node>
+                    <summary>Experimental prediction</summary>
+                    <div class="science-tree-children" data-tree-children>
+                      <details data-tree-node>
+                        <summary>Experiment outcome prediction</summary>
+                        <div class="science-tree-children">
+                          <p class="science-tree-field-note"><a href="samples/wetlab.html" data-tree-sample>Science Prediction Universe</a></p>
+                        </div>
+                      </details>
+                    </div>
+                  </details>
+                </div>
+              </details>
+            </div>
+          </details>
+        </div>
       </div>
     </div>
   </div>
@@ -459,9 +750,9 @@
 
 <script src="../assets/js/frontier-home.js?v=20261207-perf" defer></script>
 <script src="../assets/js/frontier-field.js?v=20261207-perf" defer></script>
-<script src="../assets/js/catalog-index.js?v=20261207-tree" defer></script>
+<script src="../assets/js/catalog-index.js?v=20261207-disciplines" defer></script>
 <script src="../assets/js/catalog-evaluation.js?v=20261207-picker" defer></script>
 <script src="../assets/js/scroll-motion.js?v=20261206-fast" defer></script>
-<script src="../assets/js/science-tree.js?v=20261207-tree" defer></script>
+<script src="../assets/js/science-tree.js?v=20261207-disciplines" defer></script>
 </body>
 </html>

@@ -5,8 +5,6 @@
   const nav = catalog.querySelector('.catalog-nav');
   const links = [...nav.querySelectorAll('[data-catalog-link]')];
   const all = links[0];
-  const allResults = catalog.querySelector('[data-catalog-all]');
-  const allEntries = allResults.querySelector('.catalog-entries');
   const total = catalog.querySelector('[data-catalog-total]');
   const english = document.documentElement.lang === 'en';
 
@@ -29,12 +27,12 @@
     const list = section.querySelector('.catalog-entries');
     const entries = [...list.querySelectorAll('[data-catalog-domain]')]
       .map(item => ({ item, rank: astraRank(item) }))
-      .sort((a, b) => a.rank - b.rank);
+      .sort((a, b) => a.rank - b.rank)
+      .map(({item}) => item);
+    list.append(...entries);
     return { section, list, entries };
   });
-  const rankedEntries = families.flatMap(family => family.entries)
-    .sort((a, b) => a.rank - b.rank);
-  let showingAll;
+  let currentLink;
 
   function countText(packs, tasks) {
     if (!english) return packs + ' 个样例包 · ' + tasks + ' 道任务';
@@ -43,19 +41,9 @@
   }
 
   function show(link) {
+    currentLink = link;
     const selection = link.hash.slice(1);
     const showAll = link === all;
-    if (showAll !== showingAll) {
-      allResults.hidden = !showAll;
-      if (showAll) {
-        allEntries.append(...rankedEntries.map(({item}) => item));
-      } else {
-        for (const { list, entries } of families) {
-          list.append(...entries.map(({item}) => item));
-        }
-      }
-      showingAll = showAll;
-    }
     let showOnlyRoadmap = false;
     let packCount = 0;
     let taskCount = 0;
@@ -68,18 +56,16 @@
       if (selectedRoadmap) showOnlyRoadmap = true;
       let packs = 0;
       let tasks = 0;
-      for (const { item } of entries) {
+      for (const item of entries) {
         item.hidden = !includeFamily && item.dataset.catalogDomain !== selection;
         if (item.hidden) continue;
         packs++;
         tasks += Number(item.dataset.tasks);
       }
       section.hidden = packs === 0 && !selectedRoadmap;
-      section.querySelector('.catalog-column-heads').hidden = showAll || selectedRoadmap;
-      list.hidden = showAll || selectedRoadmap;
-      const subtotal = section.querySelector('[data-catalog-subtotal]');
-      subtotal.hidden = showAll;
-      subtotal.textContent =
+      section.querySelector('.catalog-column-heads').hidden = selectedRoadmap;
+      list.hidden = selectedRoadmap;
+      section.querySelector('[data-catalog-subtotal]').textContent =
         selectedRoadmap ? (english ? 'Coming soon' : '即将推出') : countText(packs, tasks);
       packCount += packs;
       taskCount += tasks;
@@ -95,7 +81,7 @@
 
   function restoreFromLocation() {
     const link = links.find(item => item.hash === location.hash);
-    if (link || showingAll === undefined || !location.hash || location.hash === '#datasets') {
+    if (link || !currentLink || !location.hash || location.hash === '#datasets') {
       show(link || all);
     }
   }
