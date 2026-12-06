@@ -1,6 +1,7 @@
 /* Navigation, table scrolling and the in-page contents on the research archive. */
 
 (() => {
+  const english = document.documentElement.lang === 'en';
   const head = document.querySelector('.site-head');
   if (head) {
     const onScroll = () => {
@@ -17,7 +18,7 @@
     const menu = document.createElement('button');
     menu.type = 'button';
     menu.className = 'detail-menu';
-    menu.textContent = '菜单';
+    menu.textContent = english ? 'Menu' : '菜单';
     nav.id = 'detail-navigation';
     menu.setAttribute('aria-controls', nav.id);
     menu.setAttribute('aria-expanded', 'false');
@@ -52,7 +53,7 @@
     const table = region.querySelector('table');
     const hint = document.createElement('p');
     hint.className = 'table-hint';
-    hint.textContent = '左右滚动可查看完整表格';
+    hint.textContent = english ? 'Scroll horizontally to see the full table' : '左右滚动可查看完整表格';
     hint.hidden = true;
     region.before(hint);
     const update = () => {
@@ -61,7 +62,7 @@
       if (overflow) {
         region.tabIndex = 0;
         region.setAttribute('role', 'region');
-        region.setAttribute('aria-label', '可横向滚动的数据表格');
+        region.setAttribute('aria-label', english ? 'Horizontally scrollable data table' : '可横向滚动的数据表格');
       } else {
         for (const attr of ['tabindex', 'role', 'aria-label']) region.removeAttribute(attr);
       }

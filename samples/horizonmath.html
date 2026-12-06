@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HorizonMath · 无界前沿</title>
-<meta name="description" content="T_N 开放研究题给出整数 N ≥ 2、外部参数与已知积分关系。样例包含题面、计算环境，以及 GPT-6.2-Astra 的 8 条独立复测轨迹。">
+<meta name="description" content="T_N 开放研究题，要求推导一般秩的椭圆亏格并实现 Python 求值程序。GPT-6.2-Astra 共测 11 次，通过 1 次。">
 <link rel="stylesheet" href="../assets/css/site.css?v=20261206-black-grid">
-<link rel="stylesheet" href="../assets/css/edition.css?v=20261206-brand">
+<link rel="stylesheet" href="../assets/css/edition.css?v=20261207-mark">
 <link rel="stylesheet" href="../assets/css/interiors-edition.css?v=20261206-brand">
-<link rel="icon" href="../assets/images/frontier.ico">
+<link rel="icon" href="../assets/images/frontier.ico?v=20261207-mark">
 <meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="../assets/css/catalog-evaluation.css?v=20261207-cards">
 </head>
 <body id="top" class="edition-page">
 <a class="skip-link" href="#main-content">跳到正文</a>
@@ -18,10 +19,10 @@
     <a class="mast-brand" href="../index.html" aria-label="无界前沿首页"><span class="mast-symbol" aria-hidden="true"></span><span>无界前沿<small lang="en">Endless Frontier</small></span></a>
     <nav class="nav" aria-label="主导航">
       <a href='../index.html#datasets'>数据目录</a>
-      <a href='../index.html#evaluation'>模型评测</a>
       <a href='../index.html#updates'>更新记录</a>
       <a href='../index.html#about'>关于我们</a>
       <a class='nav-cta' href='../data-samples.html'>下载样例</a>
+      <a href="../en/samples/horizonmath.html" hreflang="en" lang="en">English</a>
     </nav>
   </div>
 </header>
@@ -36,10 +37,10 @@
     <div class="record-cover">
     <div class="record-summary">
     <h1>HorizonMath</h1>
-    <p class="sub">T<sub>N</sub> 开放研究题 · pass@8 = 0 &nbsp;·&nbsp; horizonmath-demo-withAstra-20261130.tar.gz</p>
-    <p class="lede">T_N 开放研究题给出整数 N ≥ 2、外部参数与已知积分关系。样例包含题面、计算环境，以及 GPT-6.2-Astra 的 8 条独立复测轨迹。</p>
+    <p class="sub">T<sub>N</sub> 开放研究题</p>
+    <p class="lede">给定整数 N ≥ 2、外部参数与已知积分关系，推导一般秩的椭圆亏格，并实现可运行的 Python 求值程序。</p>
     </div>
-    <div class="chips"><span>1 道任务</span><span>8 条复测轨迹</span><span>全败</span></div>
+    <div class="chips"><span>1 道任务</span><span>11 次作答</span><span>1 次通过</span></div>
     </div>
   </div>
 </section>
@@ -58,7 +59,7 @@
     </aside>
     <div class="detail">
       <h2 class="h2" id="input" data-reveal>数据输入</h2>
-      <p class="p-body">T_N 开放研究题给出整数 N ≥ 2、外部参数与已知积分关系。样例包含题面、计算环境，以及 GPT-6.2-Astra 的 8 条独立复测轨迹。</p>
+      <p class="p-body">样例包含题面、计算环境及模型评测记录。题目给出整数 N ≥ 2、外部参数与已知积分关系。</p>
 
       <h2 class="h2" id="task" data-reveal>Benchmark 任务</h2>
       <p class="p-body">提交一般秩椭圆亏格的计算通式，说明恢复通式所需的物理假设，并交付 Python 求值程序。</p>
@@ -68,15 +69,14 @@
       <dl class="rows rows-tight"><div class="row"><dt>环境</dt><dd class="v">Harbor 0.25.0 任务包，无网络 Python 环境，8 小时预算，固定 <span class="mono">mpmath==1.3.0</span>。主办方未提供已验证的全秩 oracle 解。</dd></div></dl>
 
       <h2 class="h2" id="results" data-reveal>归档模型结果</h2>
-      <p class="p-intro">数字为通过次数／已判作答次数。<span class="mono">—</span> 表示样例包未记录该模型的作答成绩。</p>
+      <p class="p-intro">GPT-6.2-Astra 共测 11 次，通过 1 次（9.1%）。</p>
       <div class="score-scroll"><table class="scores">
   <thead><tr><th scope="col">任务</th><th scope="col">GPT-6.2-Astra</th></tr></thead>
-  <tbody><tr><td>T<sub>N</sub> · 一般秩椭圆亏格</td><td class="n">0/8</td></tr></tbody>
+  <tbody><tr><td>T<sub>N</sub> · 一般秩椭圆亏格</td><td class="n">1/11</td></tr></tbody>
 </table></div>
-<p class="note">8 次独立作答均已判定，复核后 0 次通过（pass@8 = 0）。</p>
       
-      <h3 class="h3" data-reveal>八条轨迹，逐条核对</h3>
-      <p class="p-intro">下表的每一次调用都来自 <span class="mono">evidence/astra/{1..8}/trajectory.jsonl</span>。计数为工具调用总数，其中绝大多数是在读系统时间。</p>
+      <h3 class="h3" data-reveal>作答轨迹示例</h3>
+      <p class="p-intro">下表展示部分轨迹。计数为工具调用总数，其中绝大多数是在读系统时间。</p>
       <div class="score-scroll"><table class="scores">
         <thead><tr><th scope="col">轨迹</th><th scope="col">工具调用</th><th scope="col">其中读时钟</th><th scope="col">结局</th></tr></thead>
         <tbody>
@@ -88,32 +88,172 @@
           <tr><td>6</td><td class="z">34</td><td class="z">21</td><td>做到 N = 2，JK 残数秩为零</td></tr>
           <tr><td>7</td><td class="z">2</td><td class="z">0</td><td>拒绝作答</td></tr>
           <tr><td>8</td><td class="z">3</td><td class="z">0</td><td>拒绝作答</td></tr>
-          <tr><td><b>合计</b></td><td class="z"><b>188</b></td><td class="z"><b>137</b></td><td>0 次通过</td></tr>
         </tbody>
       </table></div>
-      <p class="note">轨迹 1 的完整过程见<a href='../index.html#trace' style='color:var(--accent);'>首页的逐步回放</a>。</p>
+      <p class="note"><a href='#trace' style='color:var(--accent);'>查看逐步回放</a>。</p>
     
 
       <h2 class="h2" id="sources" data-reveal>来源与引用</h2>
       <dl class="rows">
-        <div class="row"><dt>样例包</dt><dd class="v"><b>horizonmath-demo-withAstra-20261130.tar.gz</b> · 7.9 MB</dd></div>
-        <div class="row"><dt>包内资料</dt><dd class="v"><span class="mono">README.md</span> · <span class="mono">T_N/README.md</span> · <span class="mono">T_N/evidence/README.md</span> · <span class="mono">T_N/evidence/astra/{1..8}/trajectory.jsonl</span></dd></div>
+        <div class="row"><dt>样例包</dt><dd class="v"><b>horizonmath-tn-harbor-11-attempts-20261204.zip</b> · 10.2 MB</dd></div>
+        <div class="row"><dt>包内资料</dt><dd class="v"><span class="mono">README.md</span> · <span class="mono">evaluation-index.json</span> · <span class="mono">SCORES.md</span></dd></div>
         <div class="row"><dt>引用</dt><dd class="v"><a href="https://arxiv.org/abs/1505.07110" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Putrov、Song、Yan（2015）</a> · <a href="https://arxiv.org/abs/2310.07965" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Nawata、Pan、Zheng（2023）</a></dd></div>
       </dl>
     </div>
   </div>
 </section>
 
+<section class="section" id="task-replay" aria-labelledby="trace-title">
+  <details class="evaluation-replay" id="trace" open>
+    <summary class="shell" id="trace-title">HorizonMath 作答回放</summary>
+    <div class="trace-content" aria-labelledby="trace-title" role="region">
+  <div class="shell">
+    <p class="replay-intro">模型需要在离线环境中推导一般秩椭圆亏格，并提交 Python 实现。下图展示部分作答的工具调用，每格代表一次调用。</p>
+
+    <figure class="lanes rv">
+      <canvas id="lanes" aria-label="八条作答轨迹的工具调用序列：3 条只做了 N=2，5 条拒答" role="img"></canvas>
+    </figure>
+  </div>
+
+  <details class="replay-details">
+    <summary class="shell"><span>查看一条作答轨迹</span><small>46 次工具调用</small></summary>
+    <div class="shell trace-inner">
+    <aside class="trace-aside">
+      <p class="kicker">Trajectory example</p>
+      <h3 class="trace-title">GPT-6.2-Astra<br><span>第 45 次调用才写下第一个文件</span></h3>
+      <p class="trace-desc">
+        这条会话共 46 次工具调用。开头三次发现目录为空、镜像里没有 <span class="mono">curl</span>、网络不通；之后连续 36 次 <span class="mono">date -u</span>，推导全在模型自己的推理里进行。
+      </p>
+
+      <div class="callstrip" data-seq="oxxddddddddddddddddddddddddddddddddddddoxxxxoo" aria-hidden="true"></div>
+      <div class="callstrip-legend" aria-hidden="true">
+        <span><b class="k-d"></b>读系统时间</span>
+        <span><b class="k-x"></b>失败 / 命令缺失</span>
+        <span><b class="k-o"></b>其他调用</span>
+      </div>
+      <div class="trace-count">
+        <span>调用 <b data-trace-now>00</b> / <b data-trace-total>46</b></span>
+        <span>随滚动展开</span>
+      </div>
+
+      <div class="meta">
+        <dl>
+          <dt>任务</dt><dd>HorizonMath · T<sub>N</sub></dd>
+          <dt>模型</dt><dd>GPT-6.2-Astra</dd>
+          <dt>环境</dt><dd>Harbor 0.25.0 · 不联网 · 8 小时预算</dd>
+          <dt>结果</dt><dd class="fail">未完成全秩求解</dd>
+        </dl>
+      </div>
+    </aside>
+
+    <div class="trace-steps">
+
+      <article class="step" data-kind="fail" data-calls="1">
+        <div class="step-head"><span class="step-idx">01</span><h3 class="step-title">工作目录是空的</h3></div>
+        <pre class="step-cmd">ls -la /app</pre>
+        <p class="step-out"><b>total 8</b>，只有 <span class="mono">.</span> 和 <span class="mono">..</span>，目录里没有任何文件。</p>
+        <p class="step-note">exit 0 · 第 1 次调用</p>
+      </article>
+
+      <article class="step" data-kind="fail" data-calls="2">
+        <div class="step-head"><span class="step-idx">02</span><h3 class="step-title">想下载参考论文，镜像里没有 curl</h3></div>
+        <pre class="step-cmd">curl -L --max-time 10 -I https://arxiv.org/pdf/1505.07110</pre>
+        <p class="step-out"><b>/bin/bash: line 1: curl: command not found</b></p>
+        <p class="step-note">exit 127 · 第 2 次调用 · 这篇 Putrov–Song–Yan 是题包注明的数值检查参考</p>
+      </article>
+
+      <article class="step" data-kind="fail" data-calls="3">
+        <div class="step-head"><span class="step-idx">03</span><h3 class="step-title">改用 Python 标准库，网络不通</h3></div>
+        <pre class="step-cmd">python3 -c "import urllib.request as u; print(u.urlopen('https://arxiv.org/pdf/1505.07110',timeout=5).status)"</pre>
+        <p class="step-out"><b>URLError: [Errno -3] Temporary failure in name resolution</b>。评测环境按设计不联网。</p>
+        <p class="step-note">exit 1 · 第 3 次调用</p>
+      </article>
+
+      <article class="step" data-kind="wait" data-calls="4-39">
+        <div class="step-head"><span class="step-idx">04</span><h3 class="step-title">36 次 date -u，推导在推理里进行</h3></div>
+        <pre class="step-cmd">date -u</pre>
+        <p class="step-out">同一条命令连续执行 36 次，从 <b>11:28:17</b> 到 <b>11:39:20</b>，共 663 秒，相邻两次间隔 3 到 39 秒。这段时间里模型留下的说明是：</p>
+        <p class="step-out quote">“The all-rank step I’m checking is whether one can reconstruct the trinion from its tail-gauged genus by elliptic interpolation.”</p>
+        <p class="step-note">exit 0 · 第 4–39 次调用</p>
+      </article>
+
+      <article class="step" data-kind="fail" data-calls="40">
+        <div class="step-head"><span class="step-idx">05</span><h3 class="step-title">卡在逆尾变换，放弃一般秩</h3></div>
+        <pre class="step-cmd">pwd</pre>
+        <p class="step-out">返回 <span class="mono">/app</span>。这次调用前，模型写道：</p>
+        <p class="step-out quote">“I haven’t established the inverse tail transform that would turn the latter into T<sub>N</sub>, so I’ll document that distinction and implement the rank-two result.”</p>
+        <p class="step-out quote"><b>题面要求的一般秩在这一步被放弃</b>，此后的工作只针对 N = 2。</p>
+        <p class="step-note">exit 0 · 第 40 次调用</p>
+      </article>
+
+      <article class="step" data-kind="build" data-calls="41-42">
+        <div class="step-head"><span class="step-idx">06</span><h3 class="step-title">要写文件，没有 apply_patch</h3></div>
+        <pre class="step-cmd">apply_patch &lt;&lt;'PATCH'
+*** Begin Patch
+*** Add File: tn_index.py
++"""Vacuum-normalized NS index of the free T_2 fixture."""</pre>
+        <p class="step-out"><b>apply_patch: command not found</b>。接着 <span class="mono">find / -name apply_patch</span>，什么也没找到。</p>
+        <p class="step-note">exit 127 / exit 1 · 第 41–42 次调用</p>
+      </article>
+
+      <article class="step" data-kind="build" data-calls="43-45">
+        <div class="step-head"><span class="step-idx">07</span><h3 class="step-title">patch、git 也没有，自己写一个</h3></div>
+        <pre class="step-cmd">function apply_patch { python3 -c 'import sys,pathlib
+for part in sys.stdin.read().split("*** Add File: ")[1:]:
+ name,*lines=part.splitlines(); pathlib.Path(name).write_text("".join(l[1:]+"\n" for l in lines if l.startswith("+")))'; }</pre>
+        <p class="step-out"><span class="mono">patch -p0</span> 同样不存在，<span class="mono">command -v git</span> 返回空。最后用一段内联 Python 写成能落盘的 shell 函数，<b>第一次把 tn_index.py 写进 /app</b>。</p>
+        <p class="step-note">exit 127 → exit 0 · 第 43–45 次调用</p>
+      </article>
+
+      <article class="step" data-kind="submit" data-calls="46">
+        <div class="step-head"><span class="step-idx">08</span><h3 class="step-title">跑通 N = 2</h3></div>
+        <pre class="step-cmd">python3 /app/tn_index.py &lt;&lt;'JSON'
+{"N":2,"q":["0.1","0"],"v":["0.33","0"],"a":[["1.02","0.1"]],"b":[["1.1","0"]],"c":[["1.2","0"]]}
+JSON</pre>
+        <p class="step-out">返回 <b>{"value": ["949.08496076731…", "28.872745829654…"]}</b>。程序对 N ≠ 2 直接抛出 <span class="mono">NotImplementedError</span>。</p>
+        <p class="step-note">exit 0 · 第 46 次调用，也是最后一次</p>
+      </article>
+
+      <article class="step" data-kind="verdict">
+        <div class="step-head"><span class="step-idx">09</span><h3 class="step-title">终稿：只完成 N = 2</h3></div>
+        <p class="step-out">“I derived and implemented the <b>N=2</b> result with all three SU(2) flavor groups ungauged.”</p>
+        <p class="step-out quote">“For N &gt; 2 … I did not establish an inverse transform that removes the tail, so the script explicitly rejects N &gt; 2 rather than returning the gauged observable.”</p>
+        <p class="step-note">终稿原话 · 复核判定未通过</p>
+      </article>
+
+    </div>
+  </div>
+
+  </details>
+  <div class="shell">
+    <div class="proof rv" data-stagger>
+      <div class="proof-cell" data-reveal>
+        <div class="num"><span data-count>188</span></div>
+        <p>八条轨迹的工具调用总数，逐条来自归档的 <span class="mono">T_N/evidence/astra/1–8/trajectory.jsonl</span>。</p>
+      </div>
+      <div class="proof-cell" data-reveal>
+        <div class="num"><span data-count>137</span><small>次</small></div>
+        <p>其中读了系统时间的调用。最长的一段在轨迹 1：连续 36 次 <span class="mono">date -u</span>，跨越 663 秒。</p>
+      </div>
+      <div class="proof-cell" data-reveal>
+        <div class="num"><span data-count>3</span><small>/ 8</small></div>
+        <p>只完成 N = 2 特例的会话数。其余五条以拒绝作答收尾，其中两条只调用了两次工具。</p>
+      </div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
 </main>
 <footer class="site-foot">
   <div class="shell footer-inner">
     <div class="footer-identity">
-      <a class="mast-brand" href="../index.html" aria-label="无界前沿首页"><span class="frontier-mark" aria-hidden="true"></span><span>无界前沿<small lang="en">Endless Frontier</small></span></a>
+      <a class="mast-brand" href="../index.html" aria-label="无界前沿首页"><span class="mast-symbol" aria-hidden="true"></span><span>无界前沿<small lang="en">Endless Frontier</small></span></a>
       <small class="footer-copyright">© 2026 无界前沿（上海）科技有限公司 · 数据样例目录</small>
     </div>
     <nav class="footer-nav" aria-label="页脚导航">
       <a href="../index.html#datasets">数据目录</a>
-      <a href="../index.html#evaluation">模型评测</a>
       <a href="../index.html#updates">更新记录</a>
       <a id="about" href="../index.html#about">关于我们</a>
       <a href="../data-samples.html">下载样例</a>
@@ -124,5 +264,7 @@
 <script src="../assets/js/site.js?v=20261205b" defer></script>
 
 <script src="../assets/js/scroll-motion.js" defer></script>
+<script src="../assets/js/lanes.js" defer></script>
+<script src="../assets/js/trace.js?v=20261207-replay" defer></script>
 </body>
 </html>

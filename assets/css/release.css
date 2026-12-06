@@ -47,6 +47,20 @@ html:has(#updates:target) { scroll-behavior: auto; }
 .release-entry strong a { text-decoration-color: var(--faint); }
 .release-entry a:is(:hover, :focus-visible) { color: var(--accent-hover); text-decoration-color: currentColor; }
 
+.release-history > summary {
+  display: flex; align-items: center; gap: 10px; width: fit-content;
+  min-height: 44px; padding: 0 12px; margin: 4px 0 16px;
+  border: 1px solid var(--line); border-radius: 4px;
+  color: var(--accent); font-size: .9375rem; cursor: pointer; list-style: none;
+}
+.release-history > summary::-webkit-details-marker { display: none; }
+.release-history > summary::after {
+  content: ''; width: 7px; height: 7px; margin-top: -3px;
+  border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+}
+.release-history[open] > summary::after { margin-top: 3px; transform: rotate(225deg); }
+.release-history > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
 @media (max-width: 760px) {
   .release-entry { grid-template-columns: minmax(0, 1fr); row-gap: 9px; }
   .release-entry time { padding-top: 0; }

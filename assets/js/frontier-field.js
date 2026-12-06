@@ -4,19 +4,27 @@
   const ctx = canvas?.getContext('2d');
   if (!ctx) return;
   const field = canvas.parentElement;
+  const poster = field.querySelector('.field-poster');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const english = document.documentElement.lang === 'en';
   const tau = Math.PI * 2;
-  const resolution = 256;
+  const resolution = 128;
   const curveMask = resolution - 1;
   const roll = -.69, cosRoll = Math.cos(roll), sinRoll = Math.sin(roll);
   const palette = ['#815044', '#be7248', '#e39b61', '#ffc78c', '#ffe2ad', '#fff3d6', '#537f87', '#81b7b7', '#c2e0d9'];
   const batches = [];
   const pointer = { active: false, x: 0, y: 0 };
+  const compactWidth = 520;
+  const interactiveFrameInterval = 40;
+  const idleFrameInterval = 66;
+  const minimumVisibleFraction = .05;
   let width = 0, height = 0, density = 1, scale = 1;
-  let entry = null, frame = 0, previous = 0, visible = true;
+  let entry = null, frame = 0, previous = 0, visible = false;
+  let idle = null;
+  let painted = false;
   let yaw = 0, pitch = 0;
   let seed;
-  let paused = false;
+  let paused = navigator.connection?.saveData === true;
   const glow = document.createElement('canvas');
   const glowCtx = glow.getContext('2d');
 
@@ -71,12 +79,12 @@
       for (const alpha of [.25, .54, .90]) batches.push({color, alpha, grains: []});
     }
     const groups = [
-      { lanes: 82, count: compact ? 61 : 109, type: 'disk' },
-      { lanes: 23, count: compact ? 56 : 94, type: 'filament' },
-      { lanes: 42, count: compact ? 66 : 126, type: 'arch' },
-      { lanes: 9, count: compact ? 59 : 129, type: 'rim' },
-      { lanes: 9, count: compact ? 54 : 113, type: 'crest' },
-      { lanes: 32, count: compact ? 31 : 65, type: 'dust' }
+      { lanes: 82, count: compact ? 12 : 26, type: 'disk' },
+      { lanes: 23, count: compact ? 12 : 22, type: 'filament' },
+      { lanes: 42, count: compact ? 16 : 32, type: 'arch' },
+      { lanes: 9, count: compact ? 18 : 36, type: 'rim' },
+      { lanes: 9, count: compact ? 16 : 30, type: 'crest' },
+      { lanes: 32, count: compact ? 6 : 14, type: 'dust' }
     ];
     for (const {lanes, count, type} of groups) {
       const rim = type === 'rim', crest = type === 'crest', hot = rim || crest;
@@ -129,7 +137,7 @@
     const radius = Math.min(116, Math.max(43, scale * .34));
     const radius2 = radius * radius;
     const damp = Math.exp(-12 * dt);
-    const pixelScale = Math.max(.69, Math.min(1.25, scale / 300));
+    const pixelScale = Math.max(.76, Math.min(1.38, scale / 270));
     for (const batch of batches) {
       ctx.fillStyle = batch.color;
       ctx.globalAlpha = batch.alpha * strength;
@@ -213,10 +221,11 @@
 
   function animate(now) {
     frame = 0;
-    if (entry !== null || paused || reduced.matches || document.hidden || !visible) return;
-    const delta = previous ? now - previous : 1000 / 30;
-    if (delta >= (pointer.active ? 23 : 32)) {
-      const dt = Math.min(delta * .001, .05);
+    if (entry !== null || !canAnimate()) return;
+    const interval = pointer.active || yaw || pitch ? interactiveFrameInterval : idleFrameInterval;
+    const delta = previous ? now - previous : interval;
+    if (delta >= interval) {
+      const dt = Math.min(delta * .001, .08);
       tilt(dt);
       draw(dt);
       previous = now;
@@ -224,28 +233,40 @@
     frame = requestAnimationFrame(animate);
   }
 
+  function canAnimate() {
+    return !paused && visible && !document.hidden && !reduced.matches;
+  }
+
   function sync() {
     stop();
-    if (paused || !visible || document.hidden || reduced.matches) pointer.active = false;
-    if (entry === null && reduced.matches) {
-      yaw = pitch = 0;
-      if (canvas.parentElement === field) canvas.style.removeProperty('transform');
-      for (const batch of batches) {
-        for (const p of batch.grains) p.dx = p.dy = p.vx = p.vy = 0;
-      }
-      draw();
-    } else if (entry === null && !paused && visible && !document.hidden && width) {
+    if (!canAnimate()) {
+      pointer.active = false;
+      if (reduced.matches) field.classList.remove('field-ready');
+      return;
+    }
+    if (entry !== null) return;
+    if (field.classList.contains('field-ready')) {
       frame = requestAnimationFrame(animate);
+    } else if (painted && idle === null) {
+      const initialize = () => {
+        idle = null;
+        if (canAnimate()) resize();
+      };
+      idle = 'requestIdleCallback' in window
+        ? requestIdleCallback(initialize, {timeout: 1500})
+        : setTimeout(initialize, 80);
     }
   }
 
   function resize() {
     const box = field.getBoundingClientRect();
     const w = Math.round(box.width), h = Math.round(box.height);
-    const d = Math.min(1.75, devicePixelRatio || 1);
-    if (!w || !h || (w === width && h === height && d === density)) return;
-    const compact = w < 520;
-    const rebuild = !batches.length || compact !== (width < 520);
+    if (!w || !h) return;
+    const compact = w < compactWidth;
+    const pixelBudget = compact ? 240_000 : 520_000;
+    const d = Math.min(1, devicePixelRatio || 1, Math.sqrt(pixelBudget / (w * h)));
+    if (w === width && h === height && d === density) return;
+    const rebuild = !batches.length || compact !== (width < compactWidth);
     width = w; height = h; density = d;
     pointer.active = false;
     scale = Math.min(width * .54, height * .68);
@@ -253,14 +274,10 @@
     canvas.height = Math.round(h * d);
     glow.width = Math.max(1, Math.round(w / 5));
     glow.height = Math.max(1, Math.round(h / 5));
-    if (glowCtx) glowCtx.imageSmoothingQuality = 'high';
     if (rebuild) buildCloud(compact);
     draw();
+    field.classList.add('field-ready');
     sync();
-    if (!field.classList.contains('field-ready')) {
-      field.classList.add('field-ready');
-      field.dispatchEvent(new Event('frontier-field-ready'));
-    }
   }
 
   canvas.addEventListener('frontier-entry-frame', ({detail}) => {
@@ -268,6 +285,8 @@
     stop();
     pointer.active = false;
     if (detail === 0) {
+      entry = 0;
+      resize();
       yaw = pitch = 0;
       canvas.style.removeProperty('transform');
       for (const batch of batches) {
@@ -280,8 +299,7 @@
   });
 
   function follow(event) {
-    if (event.isPrimary === false || entry !== null || paused || reduced.matches || !visible || document.hidden ||
-        canvas.parentElement !== field || document.documentElement.classList.contains('intro-cover')) return;
+    if (event.isPrimary === false || entry !== null || !canAnimate() || !width) return;
     if (event.pointerType === 'touch' && event.type !== 'pointerdown' && !event.buttons) return;
     const box = field.getBoundingClientRect();
     if (!box.width || !box.height) return;
@@ -300,7 +318,9 @@
   function syncControl() {
     if (!toggle) return;
     toggle.hidden = reduced.matches;
-    const label = paused ? '播放粒子动画' : '暂停粒子动画';
+    const label = english
+      ? (paused ? 'Play particle animation' : 'Pause particle animation')
+      : (paused ? '播放粒子动画' : '暂停粒子动画');
     toggle.setAttribute('aria-label', label);
     toggle.title = label;
     toggle.classList.toggle('is-paused', paused);
@@ -308,17 +328,31 @@
   toggle?.addEventListener('click', () => {
     paused = !paused;
     if (paused) field.dispatchEvent(new Event('field-pause'));
+    else if (field.classList.contains('field-ready')) resize();
     syncControl();
     sync();
   });
-  reduced.addEventListener('change', () => { syncControl(); sync(); });
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) width = 0;
+    syncControl();
+    sync();
+  });
   syncControl();
   document.addEventListener('visibilitychange', sync);
   if ('IntersectionObserver' in window) new IntersectionObserver(([record]) => {
-    visible = record.isIntersecting;
+    visible = record.intersectionRatio >= minimumVisibleFraction;
+    if (!visible) field.dispatchEvent(new Event('field-exit'));
     sync();
-  }).observe(field);
-  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(field);
-  else window.addEventListener('resize', resize, {passive:true});
-  resize();
+  }, {threshold: minimumVisibleFraction}).observe(field);
+  else visible = true;
+  function resizeLive() {
+    if (field.classList.contains('field-ready') && (canAnimate() || entry !== null)) resize();
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(resizeLive).observe(field);
+  else window.addEventListener('resize', resizeLive, {passive:true});
+  function posterReady() {
+    painted = true;
+    sync();
+  }
+  poster.decode().then(posterReady, posterReady);
 })();

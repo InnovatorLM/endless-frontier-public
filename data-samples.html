@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>下载样例 · 无界前沿</title>
-<meta name="description" content="无界前沿「12 月样例数据」：13 个样例包、24 道任务，覆盖数学与物理、生命科学、化学与材料、药物研发、工程设计、科学编程与业务自动化。">
+<meta name="description" content="无界前沿「12 月样例数据」：17 个样例包、30 道任务，覆盖 AI4Science 和通用工作流。">
 <link rel="stylesheet" href="assets/css/site.css?v=20261206-black-grid">
-<link rel="stylesheet" href="assets/css/edition.css?v=20261206-brand">
+<link rel="stylesheet" href="assets/css/edition.css?v=20261207-mark">
 <link rel="stylesheet" href="assets/css/interiors-edition.css?v=20261206-brand">
-<link rel="icon" href="assets/images/frontier.ico">
+<link rel="icon" href="assets/images/frontier.ico?v=20261207-mark">
 <meta name="theme-color" content="#000000">
 </head>
 <body id="top" class="edition-page manifest-page">
@@ -19,10 +19,10 @@
     <a class="mast-brand" href="index.html" aria-label="无界前沿首页"><span class="mast-symbol" aria-hidden="true"></span><span>无界前沿<small lang="en">Endless Frontier</small></span></a>
     <nav class="nav" aria-label="主导航">
       <a href='index.html#datasets'>数据目录</a>
-      <a href='index.html#evaluation'>模型评测</a>
       <a href='index.html#updates'>更新记录</a>
       <a href='index.html#about'>关于我们</a>
       <a aria-current='page' class='nav-cta' href='data-samples.html'>下载样例</a>
+      <a href="en/data-samples.html" hreflang="en" lang="en">English</a>
     </nav>
   </div>
 </header>
@@ -35,14 +35,15 @@
     <div class="record-cover">
     <div class="record-summary">
     <h1>12 月样例数据</h1>
-    <p class="sub">13 个样例包 · 24 道任务 · 11 个附模型作答记录</p>
+    <p class="sub">17 个样例包 · 30 道任务</p>
     <p class="lede">
-      样例以 Harbor 任务包或交付包的形式归档，含题面、运行环境与判分材料。压缩包存放于上海交通大学网盘，提取码请向张林峰索取。
+      样例以 Harbor 任务包或交付包的形式归档，含题面、运行环境与判分材料。提取码请向 <a href="mailto:zhanglinfeng@sjtu.edu.cn">zhanglinfeng@sjtu.edu.cn</a> 索取。
     </p>
     </div>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="https://pan.sjtu.edu.cn/web/share/830b83a589e4c0afaf44bf97ace0c860" target="_blank" rel="noopener"><span>打开交大网盘</span><span class="arrow">↗</span></a>
+      <a class="btn btn-primary" href="https://pan.sjtu.edu.cn/web/share/830b83a589e4c0afaf44bf97ace0c860" target="_blank" rel="noopener"><span>下载样例数据</span><span class="arrow">↗</span></a>
       <a class="btn btn-ghost" href="mailto:zhanglinfeng@sjtu.edu.cn?subject=%E7%B4%A2%E5%8F%96%E6%A0%B7%E4%BE%8B%E6%95%B0%E6%8D%AE%E6%8F%90%E5%8F%96%E7%A0%81">邮件索取提取码</a>
+      <a class="btn btn-ghost" href="index.html#catalog-ai4science">浏览 AI4Science 目录</a>
     </div>
     </div>
   </div>
@@ -51,7 +52,7 @@
 <section class="section archive-content">
   <div class="shell">
     <div class="callout" data-reveal>
-      <b>下载方式。</b>打开交大网盘分享页，输入提取码即可下载。提取码请发邮件至 <a href="mailto:zhanglinfeng@sjtu.edu.cn" style="color:var(--accent);">zhanglinfeng@sjtu.edu.cn</a> 向张林峰索取。部分包体积较大（BioMystery 6.27 GB、Terminal-Bench Science 3.99 GB），请预留足够的磁盘空间。
+      打开分享页，输入提取码即可下载已上架的文件。新版本样例的供应情况请发邮件查询。部分包体积较大（BioMystery 6.27 GB、Terminal-Bench Science 1.47 GB），请预留足够的磁盘空间。
     </div>
 
     <table class="scores package-table" role="table" aria-label="样例文件清单">
@@ -65,19 +66,23 @@
         </tr>
       </thead>
       <tbody>
-        <tr><td><a href='samples/horizonmath.html'>HorizonMath</a></td><td>数学与物理</td><td class="mono">horizonmath-demo-withAstra-20261130.tar.gz</td><td class="z">7.9 MB</td><td>1 道任务</td></tr>
+        <tr><td><a href='samples/horizonmath.html'>HorizonMath</a></td><td>数学与物理</td><td class="mono">horizonmath-tn-harbor-11-attempts-20261204.zip</td><td class="z">10.2 MB</td><td>1 道任务</td></tr>
         <tr><td><a href='samples/arxivmath.html'>ArXivMath</a></td><td>数学与物理</td><td class="mono">arxivmath-demo-20261201.tar.gz</td><td class="z">1.3 MB</td><td>2 道任务</td></tr>
         <tr><td><a href='samples/biomystery.html'>BioMystery</a></td><td>生命科学</td><td class="mono">biomystery-demo-20261201.tar.gz</td><td class="z">6.27 GB</td><td>1 道任务</td></tr>
         <tr><td><a href='samples/biominibench.html'>BiominiBench</a></td><td>生命科学</td><td class="mono">bio-data-analysis-demo-20261201.tar.gz</td><td class="z">559 MB</td><td>1 道任务</td></tr>
         <tr><td><a href='samples/single-cell.html'>单细胞分析</a></td><td>生命科学</td><td class="mono">single-cell-demo-20261201.tar.gz</td><td class="z">285 MB</td><td>1 道任务</td></tr>
         <tr><td><a href='samples/spatial.html'>空间转录组</a></td><td>生命科学</td><td class="mono">spatial-transcriptomics-demo-20261201.tar.gz</td><td class="z">419 MB</td><td>1 道任务</td></tr>
         <tr><td><a href='samples/wetlab.html'>Science Prediction Universe</a></td><td>生命科学</td><td class="mono">wetlab-predict-1task-20261130.tar.gz</td><td class="z">188 KB</td><td>1 道任务</td></tr>
-        <tr><td><a href='samples/chemistry.html'>化学</a></td><td>化学与材料</td><td class="mono">chemistry-demo-20261126.tar</td><td class="z">165 MB</td><td>1 道任务</td></tr>
-        <tr><td><a href='samples/materials.html'>材料科学</a></td><td>化学与材料</td><td class="mono">materials-demo-20261126.tar.gz</td><td class="z">7.1 MB</td><td>1 道任务</td></tr>
-        <tr><td><a href='samples/drug.html'>药物研发</a></td><td>药物研发</td><td class="mono">drug-1126.zip</td><td class="z">1.8 MB</td><td>1 道任务</td></tr>
+        <tr><td><a href='samples/chemistry.html'>化学</a></td><td>化学与材料</td><td class="mono">chemistry-demo-20261204.tar</td><td class="z">67.5 MB</td><td>1 道任务</td></tr>
+        <tr><td><a href='samples/materials.html'>材料科学</a></td><td>化学与材料</td><td class="mono">materials-demo-20261204.tar.gz</td><td class="z">6.89 MB</td><td>1 道任务</td></tr>
+        <tr><td><a href='samples/drug.html'>药物研发</a></td><td>药物研发</td><td class="mono">drug-demo-20261203.tar.gz</td><td class="z">1.33 MB</td><td>1 道任务</td></tr>
         <tr><td><a href='samples/ale.html'>Agent Last Exam</a></td><td>工程设计</td><td class="mono">ALE-harbor-1114.zip</td><td class="z">1.00 GB</td><td>5 道任务</td></tr>
-        <tr><td><a href='samples/terminal-bench-science.html'>Terminal-Bench Science</a></td><td>科学编程</td><td class="mono">tbscience-merged-20261201.tar.gz</td><td class="z">3.99 GB</td><td>7 道任务</td></tr>
-        <tr><td><a href='samples/automationbench.html'>AutomationBench</a></td><td>业务自动化</td><td class="mono">automationbench-demo-20261130.tar.gz</td><td class="z">472 KB</td><td>1 道任务</td></tr>
+        <tr><td><a href='samples/terminal-bench-science.html'>Terminal-Bench Science</a></td><td>科学编程</td><td class="mono">tbscience-demo-20261201.tar.gz</td><td class="z">1.47 GB</td><td>4 道任务</td></tr>
+        <tr><td><a href='samples/automationbench.html'>AutomationBench</a></td><td>业务自动化</td><td class="mono">automationbench-demo-20261206.tar.gz</td><td class="z">5.06 MB</td><td>2 道任务</td></tr>
+        <tr><td><a href="samples/terminal-bench-4.html">Terminal Bench 4.0</a></td><td>终端操作</td><td class="mono">tb4-demo-20261206.tar.gz</td><td class="z">571 KB</td><td>2 道任务</td></tr>
+        <tr><td><a href="samples/gdpx.html">GDPX</a></td><td>办公与专业工作流</td><td class="mono">GDPX-demo-20261206.tar</td><td class="z">53.6 MB</td><td>2 道任务</td></tr>
+        <tr><td><a href="samples/hle-diamond.html">HLE-Diamond</a></td><td>数学与物理</td><td class="mono">HLE-Diamond-2-question-demo-reviewed-v2.tar.gz</td><td class="z">1.09 MB</td><td>2 道任务</td></tr>
+        <tr><td><a href="samples/mls-bench.html">MLS Bench</a></td><td>RSI</td><td class="mono">MLS-demo-20261206.tar.gz</td><td class="z">4.02 MB</td><td>2 道任务</td></tr>
       </tbody>
     </table>
 
@@ -115,12 +120,11 @@
 <footer class="site-foot">
   <div class="shell footer-inner">
     <div class="footer-identity">
-      <a class="mast-brand" href="index.html" aria-label="无界前沿首页"><span class="frontier-mark" aria-hidden="true"></span><span>无界前沿<small lang="en">Endless Frontier</small></span></a>
+      <a class="mast-brand" href="index.html" aria-label="无界前沿首页"><span class="mast-symbol" aria-hidden="true"></span><span>无界前沿<small lang="en">Endless Frontier</small></span></a>
       <small class="footer-copyright">© 2026 无界前沿（上海）科技有限公司 · 数据样例目录</small>
     </div>
     <nav class="footer-nav" aria-label="页脚导航">
       <a href="index.html#datasets">数据目录</a>
-      <a href="index.html#evaluation">模型评测</a>
       <a href="index.html#updates">更新记录</a>
       <a id="about" href="index.html#about">关于我们</a>
       <a href="data-samples.html" aria-current="page">下载样例</a>

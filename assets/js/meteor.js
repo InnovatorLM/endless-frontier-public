@@ -1,12 +1,12 @@
 /* The entry controller supplies time and the current particle-field origin. */
 (() => {
   'use strict';
-  const canvas = document.querySelector('.entry-curtain #entry-sky');
+  const canvas = document.getElementById('entry-sky');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  const defaultImpact = 1250;
+  const defaultImpact = 650;
   const tau = Math.PI * 2;
   const clamp = t => Math.max(0, Math.min(1, t));
   const ease = t => { const v = clamp(t); return v * v * (3 - 2 * v); };
@@ -127,7 +127,7 @@
     const bounds = canvas.parentElement;
     const w = bounds.clientWidth, h = bounds.clientHeight;
     if (!w || !h) return;
-    const d = Math.min(1.75, window.devicePixelRatio || 1);
+    const d = Math.min(1, devicePixelRatio || 1, Math.sqrt(450_000 / (w * h)));
     if (w !== width || h !== height || d !== density) {
       width = w; height = h; density = d;
       canvas.width = Math.round(w * d);

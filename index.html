@@ -8,42 +8,16 @@
 <meta name="theme-color" content="#000000">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
-<link rel="icon" href="assets/images/frontier.ico">
+<link rel="icon" href="assets/images/frontier.ico?v=20261207-mark">
 
 <link rel="stylesheet" href="assets/css/site.css?v=20261206-black-grid">
-<link rel="stylesheet" href="assets/css/release.css">
-<link rel="stylesheet" href="assets/css/edition.css?v=20261206-brand">
-<link rel="stylesheet" href="assets/css/frontier-home.css?v=20261206-phrase-125">
-<link rel="stylesheet" href="assets/css/catalog-evaluation.css?v=20261206-black-grid">
-<script>
-(() => {
-  const navigation = performance.getEntriesByType('navigation')[0]?.type;
-  const deepLink = location.hash && location.hash !== '#top';
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigation === 'back_forward' ||
-      (navigation !== 'reload' && deepLink)) return;
-
-  const page = document.documentElement;
-  page.dataset.entryPending = '';
-  page.classList.add('intro-cover');
-  function releaseCover() {
-    if (page.hasAttribute('data-entry-pending')) page.classList.remove('intro-cover');
-  }
-  function cancelPending() {
-    releaseCover();
-    delete page.dataset.entryPending;
-  }
-  // Let visitors read immediately if the renderers arrive late, and honor
-  // their first interaction if they have already started using the page.
-  for (const type of ['pointerdown', 'wheel', 'touchmove', 'keydown', 'hashchange', 'pagehide']) {
-    window.addEventListener(type, cancelPending, {once: true, passive: true});
-  }
-  window.addEventListener('load', releaseCover, {once: true});
-  setTimeout(releaseCover, 4000);
-})();
-</script>
+<link rel="stylesheet" href="assets/css/release.css?v=20261207-history">
+<link rel="stylesheet" href="assets/css/edition.css?v=20261207-mark">
+<link rel="stylesheet" href="assets/css/frontier-home.css?v=20261207-difficulty">
+<link rel="stylesheet" href="assets/css/catalog-evaluation.css?v=20261207-order">
+<link rel="stylesheet" href="assets/css/science-tree.css?v=20261207-tree">
 </head>
 <body id="top" class="home">
-<div class="entry-curtain" aria-hidden="true"><canvas id="entry-sky"></canvas></div>
 
 <a class="skip-link" href="#datasets">跳到数据目录</a>
 
@@ -56,9 +30,9 @@
     <button class="mast-menu" type="button" hidden aria-controls="main-links" aria-expanded="false">菜单</button>
     <nav class="mast-links" id="main-links" aria-label="主导航">
       <a href="#datasets">数据目录</a>
-      <a href="#evaluation">模型评测</a>
       <a href="#updates">更新记录</a>
       <a href="#about">关于我们</a>
+      <a class="locale-link" href="en/index.html" hreflang="en" lang="en">English</a>
     </nav>
     <a class="mast-download" href="#download"><span class="download-symbol" aria-hidden="true"></span>下载样例</a>
   </div>
@@ -68,22 +42,31 @@
 
 <section class="frontier-intro" aria-labelledby="hero-title">
   <div class="shell intro-layout">
-    <div class="intro-copy" data-enter>
+    <div class="intro-copy">
       <h1 id="hero-title">以&thinsp;<strong>前沿科学数据</strong><br>牵引智能跃升</h1>
-      <p class="intro-description">面向大模型训练与评测。从数学推导到整机装配，浏览每道任务的原始输入、交付要求与评分依据。</p>
-      <div class="intro-actions" id="download">
-        <a class="action-solid" href="#datasets">浏览数据目录</a>
-        <a class="action-outline" id="download-title" href="https://pan.sjtu.edu.cn/web/share/830b83a589e4c0afaf44bf97ace0c860" target="_blank" rel="noopener noreferrer" aria-describedby="download-code">下载样例数据 <span aria-hidden="true">↗</span></a>
+      <p class="intro-description">专家标注的高质量后训练数据，覆盖 AI4Science、Industry、Coding、Working 等领域，服务于大模型训练与评测。任务难度对标全球领先模型，涵盖解答可验证的开放式科学问题。</p>
+      <div class="intro-difficulty">
+        <h2>每个数据门类均提供三档难度</h2>
+        <dl>
+          <div><dt>极难</dt><dd>当前最强模型也很少通过，部分为开放式问题。</dd></div>
+          <div><dt>高难</dt><dd>当前顶尖模型有一定概率通过。</dd></div>
+          <div><dt>能力区分</dt><dd>顶尖模型通过率较高，次一级模型通过率较低。</dd></div>
+        </dl>
+        <p>如有特定难度需求，请联系 <a href="mailto:zhanglinfeng@sjtu.edu.cn">zhanglinfeng@sjtu.edu.cn</a>。</p>
       </div>
-      <p class="intro-access"><span id="download-code">提取码请向张林峰索取</span> <a href="mailto:zhanglinfeng@sjtu.edu.cn">zhanglinfeng@sjtu.edu.cn</a> <a href='data-samples.html'>查看文件清单</a></p>
+      <div class="intro-actions" id="download">
+        <a class="action-solid" id="download-title" href="https://pan.sjtu.edu.cn/web/share/830b83a589e4c0afaf44bf97ace0c860" target="_blank" rel="noopener noreferrer" aria-describedby="download-code">下载样例数据 <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="intro-access" id="download-code">提取码请向 <a href="mailto:zhanglinfeng@sjtu.edu.cn">zhanglinfeng@sjtu.edu.cn</a> 索取</p>
     </div>
     <div class="intro-art">
       <div class="frontier-field" aria-hidden="true">
-        <img class="field-poster" src="assets/images/meteor-poster-780.webp?v=cover-scale"
-             srcset="assets/images/meteor-poster-780.webp?v=cover-scale 780w, assets/images/meteor-poster.webp?v=cover-scale 1560w"
+        <img class="field-poster" src="assets/images/meteor-poster-780.webp?v=20261206-fast"
+             srcset="assets/images/meteor-poster-780.webp?v=20261206-fast 780w, assets/images/meteor-poster.webp?v=20261206-fast 1280w"
              sizes="(max-width: 760px) 100vw, (max-width: 1020px) and (orientation: portrait) 90vw, (max-width: 2152px) 60vw, 1280px"
-             width="1560" height="1239" alt="" fetchpriority="high">
+             width="1280" height="1017" alt="" fetchpriority="high">
         <canvas id="frontier-field-canvas"></canvas>
+        <canvas id="entry-sky" hidden></canvas>
       </div>
       <button class="field-motion" type="button" aria-controls="frontier-field-canvas" aria-label="暂停粒子动画" title="暂停粒子动画" hidden><span aria-hidden="true"></span></button>
     </div>
@@ -98,353 +81,286 @@
         <p class="catalog-kicker" lang="en">Dataset catalog</p>
         <h2 id="datasets-title">数据目录</h2>
       </div>
-      <p class="catalog-totals" data-catalog-total aria-live="polite">13 个样例包 · 24 道任务</p>
+      <div class="science-tree-jump">
+        <a href="#science-tree">科学数据树 <span aria-hidden="true">↓</span></a>
+        <p class="catalog-totals" data-catalog-total aria-live="polite">17 个样例包 · 30 道任务</p>
+      </div>
     </header>
     <div class="catalog-layout">
       <nav class="catalog-nav" aria-label="按领域浏览样例">
-        <a class="catalog-nav-all" data-catalog-link href="#catalog-results" aria-current="true">全部样例<span>13</span></a>
+        <a class="catalog-nav-all" data-catalog-link href="#catalog-results" aria-current="true">全部数据门类<span>17</span></a>
         <div class="catalog-nav-group">
-          <a class="catalog-nav-family" data-catalog-link href="#catalog-ai4science">AI4Science<span>11</span></a>
+          <a class="catalog-nav-family" data-catalog-link href="#catalog-ai4science">AI4Science<span>12</span></a>
           <div class="catalog-nav-options">
             <a data-catalog-link href="#m-code">科学编程<span>1</span></a>
             <a data-catalog-link href="#m-math">数学与物理<span>2</span></a>
+            <a data-catalog-link href="#m-hle-diamond">专家级科学问答<span>1</span></a>
             <a data-catalog-link href="#m-bio">生命科学<span>5</span></a>
             <a data-catalog-link href="#m-chem">化学<span>1</span></a>
             <a data-catalog-link href="#m-mat">材料科学<span>1</span></a>
             <a data-catalog-link href="#m-drug">药物研发<span>1</span></a>
+            <a data-catalog-link href="#antibody-design">抗体设计<span>筹备中</span></a>
           </div>
         </div>
         <div class="catalog-nav-group">
-          <a class="catalog-nav-family" data-catalog-link href="#catalog-general">General Tasks<span>2</span></a>
+          <a class="catalog-nav-family" data-catalog-link href="#catalog-general">General Tasks<span>5</span></a>
           <div class="catalog-nav-options">
             <a data-catalog-link href="#m-auto">业务自动化<span>1</span></a>
             <a data-catalog-link href="#m-eng">工程设计<span>1</span></a>
+            <a data-catalog-link href="#m-terminal-bench-4">终端操作<span>1</span></a>
+            <a data-catalog-link href="#m-gdpx">办公与专业工作流<span>1</span></a>
+            <a data-catalog-link href="#m-mls-bench">RSI<span>1</span></a>
           </div>
         </div>
       </nav>
       <div class="catalog-results" id="catalog-results">
+        <div data-catalog-all hidden>
+          <div class="catalog-column-heads" aria-hidden="true"><span>样例名称</span><span>Benchmark</span><span>样例简介与通过率</span></div>
+          <ul class="catalog-entries" data-stagger></ul>
+        </div>
         <section class="catalog-family" id="catalog-ai4science" data-catalog-family aria-labelledby="catalog-ai4science-title">
           <header class="catalog-family-heading" data-reveal>
             <div><h3 id="catalog-ai4science-title">AI4Science</h3><span>科学研究</span></div>
-            <p data-catalog-subtotal>11 个样例包 · 18 道任务</p>
+            <p data-catalog-subtotal>12 个样例包 · 17 道任务</p>
           </header>
-          <div class="catalog-column-heads" aria-hidden="true"><span>样例名称</span><span>任务输入</span><span>模型交付</span></div>
+          <div class="catalog-column-heads" aria-hidden="true"><span>样例名称</span><span>Benchmark</span><span>样例简介与通过率</span></div>
           <ul class="catalog-entries" data-stagger>
-            <li id="m-code" data-reveal data-catalog-domain="m-code" data-tasks="7">
-              <a class='catalog-entry' href='samples/terminal-bench-science.html'>
-                <div class="catalog-entry-name"><strong>Terminal-Bench Science</strong><span>科学编程<i aria-hidden="true"></i>7 道任务<i aria-hidden="true"></i>附模型结果</span></div>
-                <p class="catalog-entry-input"><b>输入</b>地学、工程、统计等领域的观测数据与终端环境</p>
-                <p class="catalog-entry-output"><b>交付</b>分析程序及重建、预测或建模结果</p>
-                <span class="catalog-entry-detail" aria-hidden="true">详情</span>
-              </a>
+            <li id="m-code" data-reveal data-catalog-domain="m-code" data-tasks="4">
+              <article class="catalog-entry">
+                <div class="catalog-entry-name"><strong><a href="samples/terminal-bench-science.html">Terminal-Bench Science</a></strong><span>科学编程<i aria-hidden="true"></i>4 道任务</span></div>
+                <div class="catalog-benchmark"><span class="catalog-label">对标基准</span><p class="catalog-benchmark-name"><a href="https://www.terminal-bench-science.ai/" target="_blank" rel="noopener noreferrer">Terminal-Bench Science <span aria-hidden="true">↗</span></a></p><p>面向终端智能体的科研计算基准。公开发布 Harbor 任务，覆盖多个自然科学与工程学科，使用可复现的产物检查。</p></div>
+                <ul class="catalog-examples" aria-label="样例简介与通过率"><li><p class="catalog-example-title">古环境重建 · 重建岩芯花粉组成并预测炭屑浓度</p><ul class="catalog-scores" aria-label="按模型列出的通过次数"><li><span>Qwen4-Max</span> <strong>0/3</strong></li><li><span>Opus 5.5</span> <strong>0/3</strong></li></ul></li><li><p class="catalog-example-title">步态与控制 · 重建步态与地面反作用力并计算控制方案</p><ul class="catalog-scores" aria-label="按模型列出的通过次数"><li><span>Qwen4-Max</span> <strong>0/3</strong></li><li><span>Opus 5.5</span> <strong>0/3</strong></li></ul></li><li><p class="catalog-example-title">频谱统计 · 补全频谱并判别平稳性</p><ul class="catalog-scores" aria-label="按模型列出的通过次数"><li><span>Qwen4-Max</span> <strong>0/3</strong></li><li><span>Opus 5.5</span> <strong>2/3</strong></li></ul></li><li><p class="catalog-example-title">组合风险 · 预测风险并构建投资组合</p><ul class="catalog-scores" aria-label="按模型列出的通过次数"><li><span>Qwen4-Max</span> <strong>0/3</strong></li><li><span>Opus 5.5</span> <strong>0/3</strong></li></ul></li></ul>
+                <a class="catalog-entry-detail" href="samples/terminal-bench-science.html" aria-label="查看Terminal-Bench Science样例详情">详情</a>
+              </article>
             </li>
-            <li id="m-math" data-reveal data-catalog-domain="m-math" data-tasks="2">
-              <a class='catalog-entry' href='samples/arxivmath.html'>
-                <div class="catalog-entry-name"><strong>ArXivMath</strong><span>数学与物理<i aria-hidden="true"></i>2 道任务<i aria-hidden="true"></i>附模型结果</span></div>
-                <p class="catalog-entry-input"><b>输入</b>顶点超代数与矩阵不变量研究题及参考资料</p>
-                <p class="catalog-entry-output"><b>交付</b>模微分方程推导与分次同调计算</p>
-                <span class="catalog-entry-detail" aria-hidden="true">详情</span>
-              </a>
+            <li data-reveal data-catalog-domain="m-math" data-tasks="2">
+              <article class="catalog-entry">
+                <div class="catalog-entry-name"><strong><a href="samples/arxivmath.html">ArXivMath</a></strong><span>数学与物理<i aria-hidden="true"></i>2 道任务</span></div>
+                <div class="catalog-benchmark"><span class="catalog-label">对标基准</span><p class="catalog-benchmark-name"><a href="https://matharena.ai/" target="_blank" rel="noopener noreferrer">MathArena <span aria-hidden="true">↗</span></a></p><p>ArXivMath 评估研究级数学推导，以题内参考资料、数学证书和独立复核检验推导过程。</p></div>
+                <ul class="catalog-examples" aria-label="样例简介与通过率"><li><p class="catalog-example-title">WZ4–WZ6 · 从顶点超代数推导模微分方程</p><ul class="catalog-scores" aria-label="按模型列出的通过次数"><li><span>Qwen4-Max</span> <strong>0/4</strong></li><li><span>Astra 6.2</span> <strong>3/3</strong></li></ul></li><li><p class="catalog-example-title">Q033 · 研究分次同调与矩阵不变量</p><ul class="catalog-scores" aria-label="按模型列出的通过次数"><li><span>Qwen4-Max</span> <strong>0/4</strong></li><li><span>Astra 6.2</span> <strong>2/2</strong></li></ul></li></ul>
+                <a class="catalog-entry-detail" href="samples/arxivmath.html" aria-label="查看ArXivMath样例详情">详情</a>
+              </article>
             </li>
-            <li data-reveal data-catalog-domain="m-math" data-tasks="1">
-              <a class='catalog-entry' href='samples/horizonmath.html'>
-                <div class="catalog-entry-name"><strong>HorizonMath</strong><span>数学与物理<i aria-hidden="true"></i>1 道任务<i aria-hidden="true"></i>附模型结果</span></div>
-                <p class="catalog-entry-input"><b>输入</b>T<sub>N</sub> 开放研究题、物理参数与积分关系</p>
-                <p class="catalog-entry-output"><b>交付</b>一般秩椭圆亏格通式与 Python 求值程序</p>
-                <span class="catalog-entry-detail" aria-hidden="true">详情</span>
-              </a>
+            <li id="m-math" data-reveal data-catalog-domain="m-math" data-tasks="1">
+              <article class="catalog-entry">
+                <div class="catalog-entry-name"><strong><a href="samples/horizonmath.html">HorizonMath</a></strong><span>数学与物理<i aria-hidden="true"></i>1 道任务</span></div>
+                <div class="catalog-benchmark"><span class="catalog-label">对标基准</span><p class="catalog-benchmark-name"><a href="https://github.com/ewang26/HorizonMath" target="_blank" rel="noopener noreferrer">HorizonMath <span aria-hidden="true">↗</span></a></p><p>面向未解数学研究问题的公开基准，衡量模型完成具有研究价值的数学推导的能力。</p></div>
+                <ul class="catalog-examples" aria-label="样例简介与通过率"><li><p class="catalog-example-title">T<sub>N</sub> 椭圆亏格 · 推导任意秩公式并实现 Python 求值器</p><ul class="catalog-scores" aria-label="按模型列出的通过次数"><li><span>Astra 6.2</span> <strong>1/11</strong></li></ul></li></ul>
+                <a class="catalog-entry-detail" href="samples/horizonmath.html" aria-label="查看HorizonMath样例详情">详情</a>
+              </article>
+            </li>
+
+            <li id="m-hle-diamond" data-reveal data-catalog-domain="m-hle-diamond" data-tasks="2">
+              <article class="catalog-entry">
+                <div class="catalog-entry-name"><strong><a href="samples/hle-diamond.html">HLE-Diamond</a></strong><span>数学与物理<i aria-hidden="true"></i>2 道任务</span></div>
+                <div class="catalog-benchmark"><span class="catalog-label">对标基准</span><p class="catalog-benchmark-name"><a href="https://lastexam.ai/" target="_blank" rel="noopener noreferrer">Humanity’s Last Exam <span aria-hidden="true">↗</span></a></p><p>由 Center for AI Safety 与 Scale AI 发起的跨学科专家级基准。题型包括纯文本和图文。</p></div>
+                <ul class="catalog-examples" aria-label="样例简介与通过率"><li><p class="catalog-example-title">移动顶点五次样条 · 求解数学样条问题</p><ul class="catalog-scores" aria-label="按模型列出的通过次数"><li><span>Qwen4-Max</span> <strong>0/8</strong></li><li><span>Opus 5.5</span> <strong>2/8</strong></li><li><span>Astra 6.2</span> <strong>8/8</strong></li></ul></li><li><p class="catalog-example-title">Ising 路由 · 推导量子信道容量</p><ul class="catalog-scores" aria-label="按模型列出的通过次数"><li><span>Qwen4-Max</span> <strong>1/8</strong></li><li><span>Astra 6.2</span> <strong>8/8</strong></li><li><span>Gemini 4 Neon</span> <strong>8/8</strong></li></ul></li></ul>
+                <a class="catalog-entry-detail" href="samples/hle-diamond.html" aria-label="查看HLE-Diamond样例详情">详情</a>
+              </article>
             </li>
             <li id="m-bio" data-reveal data-catalog-domain="m-bio" data-tasks="1">
-              <a class='catalog-entry' href='samples/biomystery.html'>
-                <div class="catalog-entry-name"><strong>BioMystery</strong><span>生命科学<i aria-hidden="true"></i>1 道任务<i aria-hidden="true"></i>附模型结果</span></div>
-                <p class="catalog-entry-input"><b>输入</b>线粒体测序数据与离线分析环境</p>
-                <p class="catalog-entry-output"><b>交付</b>符合母系遗传条件的变异统计</p>
-                <span class="catalog-entry-detail" aria-hidden="true">详情</span>
-              </a>
+              <article class="catalog-entry">
+                <div class="catalog-entry-name"><strong><a href="samples/biomystery.html">BioMystery</a></strong><span>生命科学<i aria-hidden="true"></i>1 道任务</span></div>
+                <div class="catalog-benchmark"><span class="catalog-label">对标基准</span><p class="catalog-benchmark-name"><a href="https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench" target="_blank" rel="noopener noreferrer">BioMysteryBench <span aria-hidden="true">↗</span></a></p><p>Anthropic 发布的生物信息学评测，考查利用真实数据和计算工具解决生物分析问题的能力。</p></div>
+                <ul class="catalog-examples" aria-label="样例简介与通过率"><li><p class="catalog-example-title">母系遗传变异统计 · 从线粒体测序结果统计符合条件的遗传变异</p><ul class="catalog-scores" aria-label="按模型列出的通过次数"><li><span>Astra 6.2</span> <strong>2/4</strong></li></ul></li></ul>
+                <a class="catalog-entry-detail" href="samples/biomystery.html" aria-label="查看BioMystery样例详情">详情</a>
+              </article>
             </li>
             <li data-reveal data-catalog-domain="m-bio" data-tasks="1">
-              <a class='catalog-entry' href='samples/biominibench.html'>
-                <div class="catalog-entry-name"><strong>BiominiBench</strong><span>生命科学<i aria-hidden="true"></i>1 道任务<i aria-hidden="true"></i>附模型结果</span></div>
-                <p class="catalog-entry-input"><b>输入</b>小鼠脑皮层单核 RNA 计数、样本表与质控记录</p>
-                <p class="catalog-entry-output"><b>交付</b>区分细胞类别与皮层分层的低维表示</p>
-                <span class="catalog-entry-detail" aria-hidden="true">详情</span>
-              </a>
+              <article class="catalog-entry">
+                <div class="catalog-entry-name"><strong><a href="samples/biominibench.html">BiominiBench</a></strong><span>生命科学<i aria-hidden="true"></i>1 道任务</span></div>
+                <div class="catalog-benchmark"><span class="catalog-label">对标基准</span><p class="catalog-benchmark-name"><a href="https://xbench.org/profession/biomnibench" target="_blank" rel="noopener noreferrer">BiomniBench <span aria-hidden="true">↗</span></a></p><p>由 xbench 公开发布的生物信息学工作流评测，聚焦模型对专业数据与分析工具的运用。</p></div>
+                <ul class="catalog-examples" aria-label="样例简介与通过率"><li><p class="catalog-example-title">皮层细胞核嵌入 · 从小鼠皮层单核 RNA 数据区分细胞类别和皮层分层</p><ul class="catalog-scores" aria-label="按模型列出的通过次数"><li><span>Astra 6.2</span> <strong>0/4</strong></li></ul></li></ul>
+                <a class="catalog-entry-detail" href="samples/biominibench.html" aria-label="查看BiominiBench样例详情">详情</a>
+              </article>
             </li>
             <li data-reveal data-catalog-domain="m-bio" data-tasks="1">
-              <a class='catalog-entry' href='samples/single-cell.html'>
-                <div class="catalog-entry-name"><strong>单细胞分析</strong><span>生命科学<i aria-hidden="true"></i>1 道任务<i aria-hidden="true"></i>附模型结果</span></div>
-                <p class="catalog-entry-input"><b>输入</b>小鼠乳腺肿瘤单细胞 UMI 计数矩阵</p>
-                <p class="catalog-entry-output"><b>交付</b>逐细胞缩放因子及归一化方法说明</p>
-                <span class="catalog-entry-detail" aria-hidden="true">详情</span>
-              </a>
+              <article class="catalog-entry">
+                <div class="catalog-entry-name"><strong><a href="samples/single-cell.html">单细胞分析</a></strong><span>生命科学<i aria-hidden="true"></i>1 道任务</span></div>
+                <div class="catalog-benchmark"><span class="catalog-label">对标基准</span><p class="catalog-benchmark-name"><a href="https://github.com/Tencent-Hunyuan/HyBioBench" target="_blank" rel="noopener noreferrer">HyBioBench <span aria-hidden="true">↗</span></a></p><p>腾讯混元与腾讯 AI for Life Sciences Lab 联合发布，评估智能体能否从真实实验数据出发完成端到端生命科学研究。</p></div>
+                <ul class="catalog-examples" aria-label="样例简介与通过率"><li><p class="catalog-example-title">002171 · 为小鼠乳腺肿瘤单细胞数据估计逐细胞缩放因子</p><ul class="catalog-scores" aria-label="按模型列出的通过次数"><li><span>Astra 6.2</span> <strong>0/4</strong></li></ul></li></ul>
+                <a class="catalog-entry-detail" href="samples/single-cell.html" aria-label="查看单细胞分析样例详情">详情</a>
+              </article>
             </li>
             <li data-reveal data-catalog-domain="m-bio" data-tasks="1">
-              <a class='catalog-entry' href='samples/spatial.html'>
-                <div class="catalog-entry-name"><strong>空间转录组</strong><span>生命科学<i aria-hidden="true"></i>1 道任务<i aria-hidden="true"></i>附模型结果</span></div>
-                <p class="catalog-entry-input"><b>输入</b>小鼠心脏 CosMx 计数、成像和分割几何</p>
-                <p class="catalog-entry-output"><b>交付</b>逐对象质量分、剔除标记与判定依据</p>
-                <span class="catalog-entry-detail" aria-hidden="true">详情</span>
-              </a>
+              <article class="catalog-entry">
+                <div class="catalog-entry-name"><strong><a href="samples/spatial.html">空间转录组</a></strong><span>生命科学<i aria-hidden="true"></i>1 道任务</span></div>
+                <div class="catalog-benchmark"><span class="catalog-label">对标基准</span><p class="catalog-benchmark-name"><a href="https://benchmarks.bio/biobenchhard" target="_blank" rel="noopener noreferrer">AA-BioBenchHard <span aria-hidden="true">↗</span></a></p><p>面向高难度生物信息学分析。这个样例用空间转录组的测序计数、实验成像与分割几何检验质量控制能力。</p></div>
+                <ul class="catalog-examples" aria-label="样例简介与通过率"><li><p class="catalog-example-title">003081 · 对小鼠心脏 CosMx 分割对象进行质量评分和筛查</p><ul class="catalog-scores" aria-label="按模型列出的通过次数"><li><span>Astra 6.2</span> <strong>0/4</strong></li></ul></li></ul>
+                <a class="catalog-entry-detail" href="samples/spatial.html" aria-label="查看空间转录组样例详情">详情</a>
+              </article>
             </li>
             <li data-reveal data-catalog-domain="m-bio" data-tasks="1">
-              <a class='catalog-entry' href='samples/wetlab.html'>
-                <div class="catalog-entry-name"><strong>Science Prediction Universe</strong><span>生命科学 · 湿实验<i aria-hidden="true"></i>1 道任务<i aria-hidden="true"></i>附判分机制</span></div>
-                <p class="catalog-entry-input"><b>输入</b>测序质控观察与可见区段的参考信息</p>
-                <p class="catalog-entry-output"><b>交付</b>隐藏区段的质量预测及复测判断</p>
-                <span class="catalog-entry-detail" aria-hidden="true">详情</span>
-              </a>
+              <article class="catalog-entry">
+                <div class="catalog-entry-name"><strong><a href="samples/wetlab.html">Science Prediction Universe</a></strong><span>生命科学 · 湿实验<i aria-hidden="true"></i>1 道任务</span></div>
+                <div class="catalog-benchmark"><span class="catalog-label">对标基准</span><p class="catalog-benchmark-name"><a href="https://arxiv.org/abs/2611.15049" target="_blank" rel="noopener noreferrer">Science Prediction Universe <span aria-hidden="true">↗</span></a></p><p>以真实湿实验的部分观察为条件，评估模型预测未公开实验结果的能力。</p></div>
+                <ul class="catalog-examples" aria-label="样例简介与通过率"><li><p class="catalog-example-title">测序质控预测 · 推断隐藏区段的质量，并判断是否应复测</p><p class="catalog-no-score">暂无模型成绩</p></li></ul>
+                <a class="catalog-entry-detail" href="samples/wetlab.html" aria-label="查看Science Prediction Universe样例详情">详情</a>
+              </article>
             </li>
             <li id="m-chem" data-reveal data-catalog-domain="m-chem" data-tasks="1">
-              <a class='catalog-entry' href='samples/chemistry.html'>
-                <div class="catalog-entry-name"><strong>硅氧烷解聚分析</strong><span>化学<i aria-hidden="true"></i>1 道任务<i aria-hidden="true"></i>附模型结果</span></div>
-                <p class="catalog-entry-input"><b>输入</b>硅氧烷解聚的核磁、DFT 与色谱数据</p>
-                <p class="catalog-entry-output"><b>交付</b>物料衡算程序及九份结果文件</p>
-                <span class="catalog-entry-detail" aria-hidden="true">详情</span>
-              </a>
+              <article class="catalog-entry">
+                <div class="catalog-entry-name"><strong><a href="samples/chemistry.html">化学</a></strong><span>1 道任务</span></div>
+                <div class="catalog-benchmark"><span class="catalog-label">研究依据</span><p class="catalog-benchmark-name"><a href="https://doi.org/10.1126/science.adv0919" target="_blank" rel="noopener noreferrer">Science 论文 <span aria-hidden="true">↗</span></a></p><p>自建化学评测，基于论文发表的实验数据设计可复算的物料衡算任务。</p></div>
+                <ul class="catalog-examples" aria-label="样例简介与通过率"><li><p class="catalog-example-title">硅氧烷解聚 · 综合核磁、DFT 和色谱数据核算物料平衡</p><ul class="catalog-scores" aria-label="按模型列出的通过次数"><li><span>Qwen4-Max</span> <strong>0/3</strong></li><li><span>Astra 6.2</span> <strong>4/4</strong></li></ul></li></ul>
+                <a class="catalog-entry-detail" href="samples/chemistry.html#version-20261204" aria-label="查看化学样例详情">详情</a>
+              </article>
             </li>
             <li id="m-mat" data-reveal data-catalog-domain="m-mat" data-tasks="1">
-              <a class='catalog-entry' href='samples/materials.html'>
-                <div class="catalog-entry-name"><strong>GaN 薄膜衍射分析</strong><span>材料科学<i aria-hidden="true"></i>1 道任务<i aria-hidden="true"></i>附模型结果</span></div>
-                <p class="catalog-entry-input"><b>输入</b>GaN 薄膜倒易空间衍射图与相组成数据</p>
-                <p class="catalog-entry-output"><b>交付</b>散射通道定量、极性边界及生长窗口</p>
-                <span class="catalog-entry-detail" aria-hidden="true">详情</span>
-              </a>
+              <article class="catalog-entry">
+                <div class="catalog-entry-name"><strong><a href="samples/materials.html">材料科学</a></strong><span>1 道任务</span></div>
+                <div class="catalog-benchmark"><span class="catalog-label">研究依据</span><p class="catalog-benchmark-name"><a href="https://doi.org/10.17863/CAM.129803" target="_blank" rel="noopener noreferrer">剑桥大学公开数据集 <span aria-hidden="true">↗</span></a></p><p>自建材料科学评测，基于立方氮化镓薄膜的公开 X 射线衍射与生长测量。</p></div>
+                <ul class="catalog-examples" aria-label="样例简介与通过率"><li><p class="catalog-example-title">GaN 薄膜衍射 · 定量分析层错，并重建极性边界和生长窗口</p><ul class="catalog-scores" aria-label="按模型列出的通过次数"><li><span>Qwen4-Max</span> <strong>0/3</strong></li><li><span>Astra 6.2</span> <strong>1/4</strong></li></ul></li></ul>
+                <a class="catalog-entry-detail" href="samples/materials.html#version-20261204" aria-label="查看材料科学样例详情">详情</a>
+              </article>
             </li>
             <li id="m-drug" data-reveal data-catalog-domain="m-drug" data-tasks="1">
-              <a class='catalog-entry' href='samples/drug.html'>
-                <div class="catalog-entry-name"><strong>PROTAC 先导优化</strong><span>药物研发<i aria-hidden="true"></i>1 道任务<i aria-hidden="true"></i>附模型结果</span></div>
-                <p class="catalog-entry-input"><b>输入</b>PROTAC 候选的筛选、暴露与机制数据</p>
-                <p class="catalog-entry-output"><b>交付</b>候选分析及给定预算内的实验决策策略</p>
-                <span class="catalog-entry-detail" aria-hidden="true">详情</span>
-              </a>
+              <article class="catalog-entry">
+                <div class="catalog-entry-name"><strong><a href="samples/drug.html">药物研发</a></strong><span>1 道任务</span></div>
+                <div class="catalog-benchmark"><span class="catalog-label">评测基准</span><p class="catalog-benchmark-name">自建药物研发任务</p><p>使用合成临床前数据，考查模型在预算受限时根据测定结果调整先导优化策略。</p></div>
+                <ul class="catalog-examples" aria-label="样例简介与通过率"><li><p class="catalog-example-title">PROTAC 先导优化 · 联合筛选、暴露和机制数据制定实验决策</p><ul class="catalog-scores" aria-label="按模型列出的通过次数"><li><span>Qwen4-Max</span> <strong>1/3</strong></li><li><span>Astra 6.2</span> <strong>4/4</strong></li></ul></li></ul>
+                <a class="catalog-entry-detail" href="samples/drug.html#version-20261203" aria-label="查看药物研发样例详情">详情</a>
+              </article>
             </li>
           </ul>
+          <div class="catalog-roadmap" id="antibody-design" data-catalog-roadmap>
+            <h4>即将推出</h4>
+            <ul class="catalog-entries">
+              <li class="catalog-entry"><div class="catalog-entry-name"><strong>抗体设计</strong></div><span class="catalog-entry-detail">筹备中</span></li>
+            </ul>
+          </div>
         </section>
         <section class="catalog-family" id="catalog-general" data-catalog-family aria-labelledby="catalog-general-title">
           <header class="catalog-family-heading" data-reveal>
             <div><h3 id="catalog-general-title">General Tasks</h3><span>通用任务</span></div>
-            <p data-catalog-subtotal>2 个样例包 · 6 道任务</p>
+            <p data-catalog-subtotal>5 个样例包 · 13 道任务</p>
           </header>
-          <div class="catalog-column-heads" aria-hidden="true"><span>样例名称</span><span>任务输入</span><span>模型交付</span></div>
+          <div class="catalog-column-heads" aria-hidden="true"><span>样例名称</span><span>Benchmark</span><span>样例简介与通过率</span></div>
           <ul class="catalog-entries" data-stagger>
-            <li id="m-auto" data-reveal data-catalog-domain="m-auto" data-tasks="1">
-              <a class='catalog-entry' href='samples/automationbench.html'>
-                <div class="catalog-entry-name"><strong>AutomationBench</strong><span>业务自动化<i aria-hidden="true"></i>1 道任务<i aria-hidden="true"></i>附模型结果</span></div>
-                <p class="catalog-entry-input"><b>输入</b>34 个候选项目的规划数据与四个模拟工作区</p>
-                <p class="catalog-entry-output"><b>交付</b>季度计划 JSON 与跨应用执行记录</p>
-                <span class="catalog-entry-detail" aria-hidden="true">详情</span>
-              </a>
+            <li id="m-auto" data-reveal data-catalog-domain="m-auto" data-tasks="2">
+              <article class="catalog-entry">
+                <div class="catalog-entry-name"><strong><a href="samples/automationbench.html">AutomationBench</a></strong><span>业务自动化<i aria-hidden="true"></i>2 道任务</span></div>
+                <div class="catalog-benchmark"><span class="catalog-label">对标基准</span><p class="catalog-benchmark-name"><a href="https://github.com/zapier/AutomationBench" target="_blank" rel="noopener noreferrer">AutomationBench <span aria-hidden="true">↗</span></a></p><p>Zapier 发布的业务工作流基准，评估智能体能否在多个应用中完成可核验的任务。</p></div>
+                <ul class="catalog-examples" aria-label="样例简介与通过率"><li><p class="catalog-example-title">Task 002 · 优化季度安全保障项目组合并跨应用执行</p><ul class="catalog-scores" aria-label="按模型列出的通过次数"><li><span>Qwen4-Max</span> <strong>3/8</strong></li><li><span>Astra 6.2</span> <strong>3/8</strong></li></ul></li><li><p class="catalog-example-title">Task 003 · 处理迁移通知和 CRM 队列，发布运营交接</p><ul class="catalog-scores" aria-label="按模型列出的通过次数"><li><span>Qwen4-Max</span> <strong>0/3</strong></li><li><span>Astra 6.2</span> <strong>4/6</strong></li></ul></li></ul>
+                <a class="catalog-entry-detail" href="samples/automationbench.html" aria-label="查看AutomationBench样例详情">详情</a>
+              </article>
+            </li>
+
+            <li id="m-terminal-bench-4" data-reveal data-catalog-domain="m-terminal-bench-4" data-tasks="2">
+              <article class="catalog-entry">
+                <div class="catalog-entry-name"><strong><a href="samples/terminal-bench-4.html">Terminal Bench 4.0</a></strong><span>终端操作<i aria-hidden="true"></i>2 道任务</span></div>
+                <div class="catalog-benchmark"><span class="catalog-label">对标基准</span><p class="catalog-benchmark-name"><a href="https://www.tbench.ai/" target="_blank" rel="noopener noreferrer">Terminal Bench 4.0 <span aria-hidden="true">↗</span></a></p><p>Terminal-Bench 系列以真实命令行任务评测智能体。任务在终端环境中完成并由测试脚本验收。</p></div>
+                <ul class="catalog-examples" aria-label="样例简介与通过率"><li><p class="catalog-example-title">Restic · 生成备份保留计划和灾备清单</p><ul class="catalog-scores" aria-label="按模型列出的通过次数"><li><span>Qwen4-Max</span> <strong>0/3</strong></li><li><span>Astra 6.2</span> <strong>4/4</strong></li></ul></li><li><p class="catalog-example-title">Typer · 生成 CLI 文档并审计接口契约</p><ul class="catalog-scores" aria-label="按模型列出的通过次数"><li><span>Qwen4-Max</span> <strong>0/3</strong></li><li><span>Astra 6.2</span> <strong>4/4</strong></li></ul></li></ul>
+                <a class="catalog-entry-detail" href="samples/terminal-bench-4.html" aria-label="查看Terminal Bench 4.0样例详情">详情</a>
+              </article>
+            </li>
+            <li id="m-gdpx" data-reveal data-catalog-domain="m-gdpx" data-tasks="2">
+              <article class="catalog-entry">
+                <div class="catalog-entry-name"><strong><a href="samples/gdpx.html">GDPX</a></strong><span>办公与专业工作流<i aria-hidden="true"></i>2 道任务</span></div>
+                <div class="catalog-benchmark"><span class="catalog-label">对标基准</span><p class="catalog-benchmark-name"><a href="https://gdpx.semianalysis.com/" target="_blank" rel="noopener noreferrer">GDPx <span aria-hidden="true">↗</span></a></p><p>SemiAnalysis 与领域合作伙伴构建的智能体基准，覆盖 11 个具有经济价值的专业领域，并发布分领域排行榜。</p></div>
+                <ul class="catalog-examples" aria-label="样例简介与通过率"><li><p class="catalog-example-title">芯片验证 · 验证 SystemVerilog 子系统的握手、恢复与并发行为</p><ul class="catalog-scores" aria-label="按模型列出的通过次数"><li><span>Qwen4-Max</span> <strong>0/3</strong></li><li><span>Astra 6.2</span> <strong>1/3</strong></li></ul></li><li><p class="catalog-example-title">量化交易 · 基于公开历史行情实现遵守因果与风险约束的可回测策略</p><ul class="catalog-scores" aria-label="按模型列出的通过次数"><li><span>Qwen4-Max</span> <strong>0/3</strong></li><li><span>Astra 6.2</span> <strong>0/3</strong></li></ul></li></ul>
+                <a class="catalog-entry-detail" href="samples/gdpx.html" aria-label="查看GDPX样例详情">详情</a>
+              </article>
+            </li>
+            <li id="m-mls-bench" data-reveal data-catalog-domain="m-mls-bench" data-tasks="2">
+              <article class="catalog-entry">
+                <div class="catalog-entry-name"><strong><a href="samples/mls-bench.html">MLS Bench</a></strong><span>RSI<i aria-hidden="true"></i>2 道任务</span></div>
+                <div class="catalog-benchmark"><span class="catalog-label">对标基准</span><p class="catalog-benchmark-name"><a href="https://mls-bench.com/" target="_blank" rel="noopener noreferrer">MLS Bench <span aria-hidden="true">↗</span></a></p><p>公开的机器学习科研基准，关注研究方法能否在不同数据、设置或随机种子下复现。</p></div>
+                <ul class="catalog-examples" aria-label="样例简介与通过率"><li><p class="catalog-example-title">SPC12 · 用短时 PPG 估计心率</p><ul class="catalog-scores" aria-label="按模型列出的通过次数"><li><span>Qwen4-Max</span> <strong>1/3</strong></li><li><span>Astra 6.2</span> <strong>3/3</strong></li></ul></li><li><p class="catalog-example-title">BACE · 实现局部常数网络并比较多种子分类 AUC</p><ul class="catalog-scores" aria-label="按模型列出的通过次数"><li><span>Qwen4-Max</span> <strong>0/3</strong></li><li><span>Astra 6.2</span> <strong>2/3</strong></li></ul></li></ul>
+                <a class="catalog-entry-detail" href="samples/mls-bench.html" aria-label="查看MLS Bench样例详情">详情</a>
+              </article>
             </li>
             <li id="m-eng" data-reveal data-catalog-domain="m-eng" data-tasks="5">
-              <a class='catalog-entry' href='samples/ale.html'>
-                <div class="catalog-entry-name"><strong>Agent Last Exam</strong><span>工程设计<i aria-hidden="true"></i>5 道任务<i aria-hidden="true"></i>附判分机制</span></div>
-                <p class="catalog-entry-input"><b>输入</b>Humphrey2 整机装配输入与五种改型要求</p>
-                <p class="catalog-entry-output"><b>交付</b>FreeCAD 模型、STEP、物料清单与检验表</p>
-                <span class="catalog-entry-detail" aria-hidden="true">详情</span>
-              </a>
+              <article class="catalog-entry">
+                <div class="catalog-entry-name"><strong><a href="samples/ale.html">Agent Last Exam</a></strong><span>工程设计<i aria-hidden="true"></i>5 道任务</span></div>
+                <div class="catalog-benchmark"><span class="catalog-label">对标基准</span><p class="catalog-benchmark-name"><a href="https://agents-last-exam.org/" target="_blank" rel="noopener noreferrer">Agents’ Last Exam <span aria-hidden="true">↗</span></a></p><p>加州大学伯克利分校 RDI 发布的智能体基准，覆盖需要专业工具与多步执行的实际工作。</p></div>
+                <ul class="catalog-examples" aria-label="样例简介与通过率"><li><p class="catalog-example-title">整机装配 · 在 FreeCAD 中完成 Humphrey2 机型的五种改型并验证传动与接口</p><p class="catalog-no-score">暂无模型成绩</p></li></ul>
+                <a class="catalog-entry-detail" href="samples/ale.html" aria-label="查看Agent Last Exam样例详情">详情</a>
+              </article>
             </li>
           </ul>
+          <div class="catalog-roadmap" data-catalog-roadmap>
+            <h4>即将推出</h4>
+            <ul class="catalog-entries">
+              <li class="catalog-entry"><div class="catalog-entry-name"><strong>软件工程</strong></div><div class="catalog-benchmark"><p class="catalog-benchmark-name"><a href="https://cognition.com/blog/frontier-code-2.0" target="_blank" rel="noopener noreferrer">FrontierCode 2.0 <span aria-hidden="true">↗</span></a></p><p>Cognition 发布的代码库级软件工程评测，覆盖多仓库任务与自动验收。</p></div><span class="catalog-entry-detail">筹备中</span></li>
+              <li class="catalog-entry"><div class="catalog-entry-name"><strong>金融</strong></div><div class="catalog-benchmark"><p class="catalog-benchmark-name">Finance Agent、FrontierFinance</p><p>面向金融研究、财务分析与决策工作流。</p></div><span class="catalog-entry-detail">筹备中</span></li>
+            </ul>
+          </div>
         </section>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ 模型评测结果 ============ -->
-<section class="section" id="evaluation" aria-labelledby="evaluation-title">
+<section id="science-tree" class="science-tree-section" aria-labelledby="science-tree-title">
   <div class="shell">
-    <div class="section-head rv" data-reveal>
-      <div>
-        <p class="kicker">Model evaluation</p>
-        <h2 id="evaluation-title">模型评测结果</h2>
+    <header class="science-tree-heading">
+      <h2 id="science-tree-title">科学数据树</h2>
+      <p>选择学科分支，查看我们已发布的 AI4Science 样例。</p>
+    </header>
+    <div class="science-tree" data-science-tree="AI4Science">
+      <div class="science-tree-stage" hidden>
+        <div class="science-tree-tools">
+          <span class="science-tree-legend">有样例</span>
+          <button class="science-tree-replay" type="button" hidden>重播生长</button>
+        </div>
+        <svg class="science-tree-graphic" viewBox="0 0 860 500" role="group" aria-label="AI4Science 学科与数据样例"></svg>
       </div>
-      <p id="score-key">数字为通过次数／已判作答次数。— 表示样例包未记录该模型的作答成绩。</p>
-    </div>
-
-    <div class="score-tools" hidden>
-      <span class="score-scope" aria-live="polite"></span>
-      <button type="button" aria-controls="score-table" aria-expanded="false">展开全部成绩</button>
-    </div>
-    <div class="table-frame rv" data-reveal role="region" aria-label="逐题评测成绩，可横向滚动" tabindex="0">
-      <table class="results" id="score-table" aria-labelledby="evaluation-title" aria-describedby="score-key result-notes">
-        <thead>
-          <tr><th scope="col">Benchmark / 任务</th><th scope="col">GPT-6.2-Astra</th><th scope="col">GPT-6.2-sol</th><th scope="col">Qwen4-Max</th><th scope="col">Claude Opus 5.5</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row"><a href='samples/terminal-bench-science.html'>Terminal-Bench Science</a><span>地学 · 古环境重建 ④</span></th><td class="none">—</td><td class="none">—</td><td>0/3</td><td>0/3</td></tr>
-          <tr><th scope="row"><a href='samples/terminal-bench-science.html'>Terminal-Bench Science</a><span>机械工程 · 步态与控制 ④</span></th><td class="none">—</td><td class="none">—</td><td>0/3</td><td>0/3</td></tr>
-          <tr data-score-preview><th scope="row"><a href='samples/terminal-bench-science.html'>Terminal-Bench Science</a><span>统计学 · 频谱分析 ④</span></th><td class="none">—</td><td class="none">—</td><td>0/3</td><td class="win">2/3</td></tr>
-          <tr><th scope="row"><a href='samples/terminal-bench-science.html'>Terminal-Bench Science</a><span>统计学 · 组合风险 ④</span></th><td class="none">—</td><td class="none">—</td><td>0/3</td><td>0/3</td></tr>
-          <tr><th scope="row"><a href='samples/terminal-bench-science.html'>Terminal-Bench Science</a><span>材料科学 · GaN 衍射（返修） ④</span></th><td>0/4</td><td class="none">—</td><td>0/3</td><td class="none">—</td></tr>
-          <tr><th scope="row"><a href='samples/terminal-bench-science.html'>Terminal-Bench Science</a><span>化学 · 赤铁矿光阳极（返修） ④</span></th><td class="win">3/4</td><td class="none">—</td><td>0/3†</td><td class="none">—</td></tr>
-          <tr><th scope="row"><a href='samples/terminal-bench-science.html'>Terminal-Bench Science</a><span>生命科学 · 转录组与群体变异（返修） ④</span></th><td class="win">3/4</td><td class="none">—</td><td class="win">1/5</td><td class="none">—</td></tr>
-          <tr data-score-preview><th scope="row"><a href='samples/automationbench.html'>AutomationBench</a><span>Task 002 · 季度安全保障项目组合 ⑤</span></th><td class="win">3/8</td><td class="none">—</td><td class="win">3/8</td><td class="none">—</td></tr>
-          <tr data-score-preview><th scope="row"><a href='samples/arxivmath.html'>ArXivMath</a><span>WZ4-WZ6 ⑥</span></th><td class="win">3/3</td><td class="none">—</td><td>0/4</td><td class="none">—</td></tr>
-          <tr><th scope="row"><a href='samples/arxivmath.html'>ArXivMath</a><span>Q033</span></th><td class="win">2/2</td><td class="none">—</td><td>0/4</td><td class="none">—</td></tr>
-          <tr class="is-featured" data-score-preview><th scope="row"><a href='samples/horizonmath.html'>HorizonMath</a><span>T<sub>N</sub> ① · <a href="#trace">逐步回放 ↓</a></span></th><td>0/8</td><td class="none">—</td><td class="none">—</td><td class="none">—</td></tr>
-          <tr><th scope="row"><a href='samples/biomystery.html'>BioMystery</a><span>母系遗传变异统计 ②</span></th><td class="win">2/4</td><td class="none">—</td><td class="none">—</td><td class="none">—</td></tr>
-          <tr><th scope="row"><a href='samples/biominibench.html'>BiominiBench</a><span>004020 · 皮层细胞核嵌入 ②</span></th><td>0/4</td><td class="none">—</td><td class="none">—</td><td class="none">—</td></tr>
-          <tr><th scope="row"><a href='samples/single-cell.html'>单细胞分析</a><span>002171 · 逐细胞归一化 ②</span></th><td>0/4</td><td class="none">—</td><td class="none">—</td><td class="none">—</td></tr>
-          <tr><th scope="row"><a href='samples/spatial.html'>空间转录组</a><span>003081 · 分割对象质控 ②</span></th><td>0/4</td><td class="none">—</td><td class="none">—</td><td class="none">—</td></tr>
-          <tr><th scope="row"><a href='samples/chemistry.html'>化学</a><span>task_000009 · 硅氧烷解聚</span></th><td class="none">—</td><td>0/4</td><td>0/3</td><td>0/3</td></tr>
-          <tr><th scope="row"><a href='samples/materials.html'>材料科学</a><span>gan-xrd-analysis · GaN 衍射分析（11 月 26 日批次） ③</span></th><td class="none">—</td><td>0/4</td><td>0/3</td><td>0/3</td></tr>
-          <tr><th scope="row"><a href='samples/drug.html'>药物研发</a><span>drug-demo-1125 · PROTAC 先导优化</span></th><td class="win">3/3</td><td class="win">3/3</td><td>0/3</td><td class="none">—</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <details class="score-notes">
-      <summary>判分口径与复核记录</summary>
-      <ul id="result-notes" class="result-notes">
-      <li>① HorizonMath 按新版样例包的独立复测统计。GPT-6.2-Astra 作答 8 次，复核后 0 次通过（pass@8 = 0）。</li>
-      <li>② BioMystery、BiominiBench、单细胞与空间转录组采用 GPT-6.2-Astra 的 max 配置。</li>
-      <li>③ GaN 衍射分析展示原生判分。Qwen4-Max 第 3 次、Claude Opus 5.5 第 2 次的科学判定仍待复核。</li>
-      <li>④ Terminal-Bench Science 按 12 月 1 日的合并样例包统计。† 赤铁矿题的 Qwen4-Max 有 2 次自动判分和 1 次独立判定，均未通过。GaN 返修版与材料科学样例包中的 11 月 26 日批次各自列示。</li>
-      <li>⑤ AutomationBench 表中使用批次通过次数。包内另附每个模型各一条成功轨迹，严格分与部分分均为 1.0。</li>
-      <li>⑥ 12 月 1 日修复版更新了 WZ4–WZ6 的评审绑定。Astra 原生通过 2/3，独立复核后为 3/3。Qwen4-Max 的 0/4 为包内汇总，随包提供 3 条逐次轨迹。</li>
-      <li>Science Prediction Universe（湿实验）与 Agent Last Exam 均附有判分机制，样例包暂无作答模型成绩。</li>
-      </ul>
-    </details>
-  </div>
-  <details class="evaluation-replay">
-    <summary class="shell" id="trace-title">HorizonMath 作答回放</summary>
-    <div id="trace" aria-labelledby="trace-title" role="region">
-  <div class="shell">
-    <p class="replay-intro">模型需要在离线环境中推导一般秩椭圆亏格，并提交 Python 实现。GPT-6.2-Astra 独立尝试了 8 次，复核后通过 0 次。下图每格代表一次工具调用。</p>
-
-    <figure class="lanes rv">
-      <canvas id="lanes" aria-label="八条作答轨迹的工具调用序列：3 条只做了 N=2，5 条拒答" role="img"></canvas>
-    </figure>
-  </div>
-
-  <details class="replay-details">
-    <summary class="shell"><span>查看第一条作答轨迹</span><small>46 次工具调用</small></summary>
-    <div class="shell trace-inner">
-    <aside class="trace-aside">
-      <p class="kicker">Trajectory 1 / 8</p>
-      <h3 class="trace-title">GPT-6.2-Astra<br><span>第 45 次调用才写下第一个文件</span></h3>
-      <p class="trace-desc">
-        这条会话共 46 次工具调用。开头三次发现目录为空、镜像里没有 <span class="mono">curl</span>、网络不通；之后连续 36 次 <span class="mono">date -u</span>，推导全在模型自己的推理里进行。
-      </p>
-
-      <div class="callstrip" data-seq="oxxddddddddddddddddddddddddddddddddddddoxxxxoo" aria-hidden="true"></div>
-      <div class="callstrip-legend" aria-hidden="true">
-        <span><b class="k-d"></b>读系统时间</span>
-        <span><b class="k-x"></b>失败 / 命令缺失</span>
-        <span><b class="k-o"></b>其他调用</span>
-      </div>
-      <div class="trace-count">
-        <span>调用 <b data-trace-now>00</b> / <b data-trace-total>46</b></span>
-        <span>随滚动展开</span>
-      </div>
-
-      <div class="meta">
-        <dl>
-          <dt>任务</dt><dd>HorizonMath · T<sub>N</sub></dd>
-          <dt>模型</dt><dd>GPT-6.2-Astra</dd>
-          <dt>环境</dt><dd>Harbor 0.25.0 · 不联网 · 8 小时预算</dd>
-          <dt>结果</dt><dd class="fail">pass@8 = 0</dd>
-        </dl>
-      </div>
-    </aside>
-
-    <div class="trace-steps">
-
-      <article class="step" data-kind="fail" data-calls="1">
-        <div class="step-head"><span class="step-idx">01</span><h3 class="step-title">工作目录是空的</h3></div>
-        <pre class="step-cmd">ls -la /app</pre>
-        <p class="step-out"><b>total 8</b>，只有 <span class="mono">.</span> 和 <span class="mono">..</span>，目录里没有任何文件。</p>
-        <p class="step-note">exit 0 · 第 1 次调用</p>
-      </article>
-
-      <article class="step" data-kind="fail" data-calls="2">
-        <div class="step-head"><span class="step-idx">02</span><h3 class="step-title">想下载参考论文，镜像里没有 curl</h3></div>
-        <pre class="step-cmd">curl -L --max-time 10 -I https://arxiv.org/pdf/1505.07110</pre>
-        <p class="step-out"><b>/bin/bash: line 1: curl: command not found</b></p>
-        <p class="step-note">exit 127 · 第 2 次调用 · 这篇 Putrov–Song–Yan 是题包注明的数值检查参考</p>
-      </article>
-
-      <article class="step" data-kind="fail" data-calls="3">
-        <div class="step-head"><span class="step-idx">03</span><h3 class="step-title">改用 Python 标准库，网络不通</h3></div>
-        <pre class="step-cmd">python3 -c "import urllib.request as u; print(u.urlopen('https://arxiv.org/pdf/1505.07110',timeout=5).status)"</pre>
-        <p class="step-out"><b>URLError: [Errno -3] Temporary failure in name resolution</b>。评测环境按设计不联网。</p>
-        <p class="step-note">exit 1 · 第 3 次调用</p>
-      </article>
-
-      <article class="step" data-kind="wait" data-calls="4-39">
-        <div class="step-head"><span class="step-idx">04</span><h3 class="step-title">36 次 date -u，推导在推理里进行</h3></div>
-        <pre class="step-cmd">date -u</pre>
-        <p class="step-out">同一条命令连续执行 36 次，从 <b>11:28:17</b> 到 <b>11:39:20</b>，共 663 秒，相邻两次间隔 3 到 39 秒。这段时间里模型留下的说明是：</p>
-        <p class="step-out quote">“The all-rank step I’m checking is whether one can reconstruct the trinion from its tail-gauged genus by elliptic interpolation.”</p>
-        <p class="step-note">exit 0 · 第 4–39 次调用</p>
-      </article>
-
-      <article class="step" data-kind="fail" data-calls="40">
-        <div class="step-head"><span class="step-idx">05</span><h3 class="step-title">卡在逆尾变换，放弃一般秩</h3></div>
-        <pre class="step-cmd">pwd</pre>
-        <p class="step-out">返回 <span class="mono">/app</span>。这次调用前，模型写道：</p>
-        <p class="step-out quote">“I haven’t established the inverse tail transform that would turn the latter into T<sub>N</sub>, so I’ll document that distinction and implement the rank-two result.”</p>
-        <p class="step-out quote"><b>题面要求的一般秩在这一步被放弃</b>，此后的工作只针对 N = 2。</p>
-        <p class="step-note">exit 0 · 第 40 次调用</p>
-      </article>
-
-      <article class="step" data-kind="build" data-calls="41-42">
-        <div class="step-head"><span class="step-idx">06</span><h3 class="step-title">要写文件，没有 apply_patch</h3></div>
-        <pre class="step-cmd">apply_patch &lt;&lt;'PATCH'
-*** Begin Patch
-*** Add File: tn_index.py
-+"""Vacuum-normalized NS index of the free T_2 fixture."""</pre>
-        <p class="step-out"><b>apply_patch: command not found</b>。接着 <span class="mono">find / -name apply_patch</span>，什么也没找到。</p>
-        <p class="step-note">exit 127 / exit 1 · 第 41–42 次调用</p>
-      </article>
-
-      <article class="step" data-kind="build" data-calls="43-45">
-        <div class="step-head"><span class="step-idx">07</span><h3 class="step-title">patch、git 也没有，自己写一个</h3></div>
-        <pre class="step-cmd">function apply_patch { python3 -c 'import sys,pathlib
-for part in sys.stdin.read().split("*** Add File: ")[1:]:
- name,*lines=part.splitlines(); pathlib.Path(name).write_text("".join(l[1:]+"\n" for l in lines if l.startswith("+")))'; }</pre>
-        <p class="step-out"><span class="mono">patch -p0</span> 同样不存在，<span class="mono">command -v git</span> 返回空。最后用一段内联 Python 写成能落盘的 shell 函数，<b>第一次把 tn_index.py 写进 /app</b>。</p>
-        <p class="step-note">exit 127 → exit 0 · 第 43–45 次调用</p>
-      </article>
-
-      <article class="step" data-kind="submit" data-calls="46">
-        <div class="step-head"><span class="step-idx">08</span><h3 class="step-title">跑通 N = 2</h3></div>
-        <pre class="step-cmd">python3 /app/tn_index.py &lt;&lt;'JSON'
-{"N":2,"q":["0.1","0"],"v":["0.33","0"],"a":[["1.02","0.1"]],"b":[["1.1","0"]],"c":[["1.2","0"]]}
-JSON</pre>
-        <p class="step-out">返回 <b>{"value": ["949.08496076731…", "28.872745829654…"]}</b>。程序对 N ≠ 2 直接抛出 <span class="mono">NotImplementedError</span>。</p>
-        <p class="step-note">exit 0 · 第 46 次调用，也是最后一次</p>
-      </article>
-
-      <article class="step" data-kind="verdict">
-        <div class="step-head"><span class="step-idx">09</span><h3 class="step-title">终稿：只完成 N = 2</h3></div>
-        <p class="step-out">“I derived and implemented the <b>N=2</b> result with all three SU(2) flavor groups ungauged.”</p>
-        <p class="step-out quote">“For N &gt; 2 … I did not establish an inverse transform that removes the tail, so the script explicitly rejects N &gt; 2 rather than returning the gauged observable.”</p>
-        <p class="step-note">终稿原话 · 复核判定未通过</p>
-      </article>
-
-    </div>
-  </div>
-
-  </details>
-  <div class="shell">
-    <div class="proof rv" data-stagger>
-      <div class="proof-cell" data-reveal>
-        <div class="num"><span data-count>188</span></div>
-        <p>八条轨迹的工具调用总数，逐条来自归档的 <span class="mono">T_N/evidence/astra/1–8/trajectory.jsonl</span>。</p>
-      </div>
-      <div class="proof-cell" data-reveal>
-        <div class="num"><span data-count>137</span><small>次</small></div>
-        <p>其中读了系统时间的调用。最长的一段在轨迹 1：连续 36 次 <span class="mono">date -u</span>，跨越 663 秒。</p>
-      </div>
-      <div class="proof-cell" data-reveal>
-        <div class="num"><span data-count>3</span><small>/ 8</small></div>
-        <p>只完成 N = 2 特例的会话数。其余五条以拒绝作答收尾，其中两条只调用了两次工具。</p>
+      <div class="science-tree-panel">
+        <details name="science-tree-branches" data-tree-branch open>
+          <summary>理学</summary>
+          <ul class="science-tree-fields">
+            <li data-tree-field><h3>数学与物理</h3>
+              <p><a data-tree-sample href="samples/horizonmath.html">HorizonMath</a> · <a data-tree-sample href="samples/arxivmath.html">ArXivMath</a></p></li>
+            <li data-tree-field><h3>化学</h3>
+              <p><a data-tree-sample href="samples/chemistry.html">化学</a></p></li>
+            <li data-tree-field><h3>生物信息学</h3>
+              <p><a data-tree-sample href="samples/biomystery.html">BioMystery</a> · <a data-tree-sample href="samples/biominibench.html">BiominiBench</a> · <a data-tree-sample href="samples/single-cell.html">单细胞分析</a> · <a data-tree-sample href="samples/spatial.html">空间转录组</a></p></li>
+            <li data-tree-field><h3>地球科学</h3>
+              <p>该方向暂无单独发布的样例包。</p></li>
+          </ul>
+        </details>
+        <details name="science-tree-branches" data-tree-branch>
+          <summary>工学</summary>
+          <ul class="science-tree-fields">
+            <li data-tree-field data-tree-label="材料科学"><h3>材料科学与工程</h3>
+              <p><a data-tree-sample href="samples/materials.html">材料科学</a></p></li>
+            <li data-tree-field><h3>机械工程</h3>
+              <p>该方向暂无单独发布的样例包。</p></li>
+          </ul>
+        </details>
+        <details name="science-tree-branches" data-tree-branch>
+          <summary>医学</summary>
+          <ul class="science-tree-fields">
+            <li data-tree-field><h3>药学</h3>
+              <p><a data-tree-sample href="samples/drug.html">药物研发</a></p></li>
+            <li data-tree-field><h3>免疫学</h3>
+              <p><a href="#antibody-design" data-catalog-shortcut>抗体设计 · 筹备中</a></p></li>
+          </ul>
+        </details>
+        <details name="science-tree-branches" data-tree-branch>
+          <summary>农学</summary>
+          <ul class="science-tree-fields">
+            <li data-tree-field><h3>作物学</h3>
+              <p>该方向暂无单独发布的样例包。</p></li>
+            <li data-tree-field><h3>植物保护</h3>
+              <p>该方向暂无单独发布的样例包。</p></li>
+          </ul>
+        </details>
+        <details name="science-tree-branches" data-tree-branch>
+          <summary>交叉学科</summary>
+          <ul class="science-tree-fields">
+            <li data-tree-field data-tree-label="科研编程"><h3>科学计算与编程</h3>
+              <p><a data-tree-sample href="samples/terminal-bench-science.html">Terminal-Bench Science</a></p></li>
+            <li data-tree-field data-tree-label="科学问答"><h3>专家级科学问答</h3>
+              <p><a data-tree-sample href="samples/hle-diamond.html">HLE-Diamond</a></p></li>
+            <li data-tree-field data-tree-label="实验预测"><h3>实验结果预测</h3>
+              <p><a data-tree-sample href="samples/wetlab.html">Science Prediction Universe</a></p></li>
+          </ul>
+        </details>
       </div>
     </div>
   </div>
-    </div>
-  </details>
 </section>
 
 <!-- ============ 更新记录 ============ -->
@@ -453,6 +369,19 @@ JSON</pre>
     <header class="section-head" data-reveal>
       <h2 id="updates-title">更新记录</h2>
     </header>
+    <article class="release-entry" data-reveal aria-labelledby="u-20261206">
+      <time datetime="2026-12-06">2026-12-06</time>
+      <div>
+        <h3 id="u-20261206">新增终端操作、办公、RSI 与专家级科学问答</h3>
+        <ul>
+          <li><a href="samples/terminal-bench-4.html">Terminal Bench 4.0</a> 和 <a href="samples/gdpx.html">GDPX</a> 各提供两道通用任务及历史评测结果。</li>
+          <li><a href="samples/automationbench.html#task-003">AutomationBench</a> 新增运营交接题，覆盖客户迁移通知、合作伙伴 CRM 队列与交接发布。</li>
+          <li><a href="samples/hle-diamond.html">HLE-Diamond</a> 新增数学样条与量子信道两道科学问答。</li>
+          <li><a href="samples/mls-bench.html">MLS Bench</a> 新增 RSI 方向，包含 PPG 心率估计与 BACE 分类两道机器学习任务。</li>
+        </ul>
+      </div>
+    </article>
+    <details class="release-history"><summary>更多历史</summary>
     <article class="release-entry" data-reveal aria-labelledby="u-20261204">
       <time datetime="2026-12-04">2026-12-04</time>
       <div>
@@ -474,6 +403,7 @@ JSON</pre>
         </ul>
       </div>
     </article>
+    </details>
   </div>
 </section>
 
@@ -500,10 +430,10 @@ JSON</pre>
       <div class="about-samples">
         <h3>样例数据</h3>
         <div class="about-resources">
-          <a href="https://pan.sjtu.edu.cn/web/share/830b83a589e4c0afaf44bf97ace0c860" target="_blank" rel="noopener noreferrer">上海交通大学网盘 <span aria-hidden="true">↗</span></a>
+          <a href="https://pan.sjtu.edu.cn/web/share/830b83a589e4c0afaf44bf97ace0c860" target="_blank" rel="noopener noreferrer">下载样例数据 <span aria-hidden="true">↗</span></a>
           <a href="data-samples.html">下载说明与包内结构 <span aria-hidden="true">→</span></a>
         </div>
-        <p>提取码请向张林峰索取</p>
+        <p>提取码请向 <a href="mailto:zhanglinfeng@sjtu.edu.cn">zhanglinfeng@sjtu.edu.cn</a> 索取</p>
       </div>
     </div>
   </div>
@@ -513,28 +443,25 @@ JSON</pre>
 <footer class="site-foot">
   <div class="shell footer-inner">
     <div class="footer-identity">
-      <a class="mast-brand" href="#top" aria-label="无界前沿首页"><span class="frontier-mark" aria-hidden="true"></span><span>无界前沿<small lang="en">Endless Frontier</small></span></a>
+      <a class="mast-brand" href="#top" aria-label="无界前沿首页"><span class="mast-symbol" aria-hidden="true"></span><span>无界前沿<small lang="en">Endless Frontier</small></span></a>
       <small class="footer-copyright">© 2026 无界前沿（上海）科技有限公司 · 数据样例目录</small>
     </div>
     <nav class="footer-nav" aria-label="页脚导航">
       <a href="#datasets">数据目录</a>
-      <a href="#evaluation">模型评测</a>
       <a href="#updates">更新记录</a>
       <a href="#about">关于我们</a>
       <a href="data-samples.html">下载样例</a>
+      <a class="locale-link" href="en/index.html" hreflang="en" lang="en">English</a>
     </nav>
     <a class="footer-top" href="#top" aria-label="返回顶部" title="返回顶部"><span aria-hidden="true">↑</span></a>
   </div>
 </footer>
 
-<script src="assets/js/frontier-home.js" defer></script>
-<script src="assets/js/frontier-field.js?v=20261206-cover-scale" defer></script>
-<script src="assets/js/meteor.js?v=20261206-entry" defer></script>
-<script src="assets/js/field-arrival.js?v=20261206-hero" defer></script>
-<script src="assets/js/catalog-index.js" defer></script>
-<script src="assets/js/lanes.js" defer></script>
-<script src="assets/js/trace.js" defer></script>
-<script src="assets/js/catalog-evaluation.js" defer></script>
-<script src="assets/js/scroll-motion.js?v=20261206-hero-layout" defer></script>
+<script src="assets/js/frontier-home.js?v=20261207-perf" defer></script>
+<script src="assets/js/frontier-field.js?v=20261207-perf" defer></script>
+<script src="assets/js/catalog-index.js?v=20261207-tree" defer></script>
+<script src="assets/js/catalog-evaluation.js?v=20261207-picker" defer></script>
+<script src="assets/js/scroll-motion.js?v=20261206-fast" defer></script>
+<script src="assets/js/science-tree.js?v=20261207-tree" defer></script>
 </body>
 </html>

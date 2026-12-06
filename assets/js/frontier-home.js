@@ -2,15 +2,16 @@
   const mast = document.querySelector('.frontier-mast');
   const menu = mast.querySelector('.mast-menu');
   const nav = mast.querySelector('.mast-links');
-  const small = matchMedia('(max-width: 760px)');
-  const sections = [...nav.querySelectorAll('a')].map(link => ({
+  const small = matchMedia('(max-width: 840px)');
+  const sections = [...nav.querySelectorAll('a[href^="#"]')].map(link => ({
     link, section: document.getElementById(link.hash.slice(1))
-  }));
+  })).filter(({section}) => section);
+  const english = document.documentElement.lang === 'en';
 
   function setMenu(open) {
     nav.classList.toggle('is-open', open);
     menu.setAttribute('aria-expanded', String(open));
-    menu.textContent = open ? '收起' : '菜单';
+    menu.textContent = english ? (open ? 'Close' : 'Menu') : (open ? '收起' : '菜单');
   }
 
   function sizeMenu() {
@@ -36,6 +37,7 @@
   });
 
   let frame = 0;
+  let current;
   function reflectSection() {
     frame = 0;
     const line = mast.offsetHeight + 35;
@@ -48,10 +50,10 @@
     if (height > window.innerHeight + 2 && Math.ceil(window.scrollY + window.innerHeight) >= height - 2) {
       active = sections[sections.length - 1].link;
     }
-    for (const {link} of sections) {
-      if (link === active) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    }
+    if (active === current) return;
+    current?.removeAttribute('aria-current');
+    active?.setAttribute('aria-current', 'location');
+    current = active;
   }
   function schedule() {
     if (!frame) frame = requestAnimationFrame(reflectSection);
@@ -60,22 +62,50 @@
   window.addEventListener('resize', schedule, {passive: true});
   document.addEventListener('toggle', schedule, true);
   window.addEventListener('pageshow', schedule);
-  window.addEventListener('frontier-entry-end', schedule);
-  const scores = [...document.querySelectorAll('#score-table tbody tr')];
-  const controls = document.querySelector('.score-tools');
-  const toggleScores = controls.querySelector('button');
-  function setScores(expanded) {
-    let shown = 0;
-    for (const row of scores) {
-      row.hidden = !expanded && !row.hasAttribute('data-score-preview');
-      if (!row.hidden) shown++;
-    }
-    controls.querySelector('.score-scope').textContent = '显示 ' + shown + ' / ' + scores.length + ' 项任务成绩';
-    toggleScores.setAttribute('aria-expanded', String(expanded));
-    toggleScores.textContent = expanded ? '收起成绩表' : '展开全部成绩';
-  }
-  setScores(false);
-  controls.hidden = false;
-  toggleScores.addEventListener('click', () => setScores(toggleScores.getAttribute('aria-expanded') !== 'true'));
   reflectSection();
+})();
+
+(() => {
+  const sky = document.getElementById('entry-sky');
+  const field = sky.parentElement;
+  const poster = field.querySelector('.field-poster');
+  const toggle = document.querySelector('.field-motion');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const navigation = performance.getEntriesByType('navigation')[0]?.type;
+  if (reduced.matches || navigator.connection?.saveData || navigation === 'back_forward') return;
+  const directory = new URL('.', document.currentScript.src);
+
+  function script(name) {
+    return new Promise((resolve, reject) => {
+      const tag = document.createElement('script');
+      tag.src = new URL(name, directory).href;
+      tag.fetchPriority = 'low';
+      tag.onload = resolve;
+      tag.onerror = reject;
+      document.head.append(tag);
+    });
+  }
+
+  function canStart() {
+    const {top, bottom} = field.getBoundingClientRect();
+    return !document.hidden && !reduced.matches && !toggle.classList.contains('is-paused') &&
+      (!location.hash || location.hash === '#top') && bottom > 0 && top < innerHeight;
+  }
+
+  async function start() {
+    if (!canStart()) return;
+    try {
+      await Promise.all([script('meteor.js?v=20261207-perf'), script('field-arrival.js?v=20261207-perf')]);
+    } catch {
+      return;
+    }
+    if (canStart()) sky.dispatchEvent(new Event('frontier-entry-start'));
+  }
+
+  function startWhenIdle() {
+    if ('requestIdleCallback' in window) requestIdleCallback(start, {timeout: 1200});
+    else setTimeout(start, 0);
+  }
+
+  poster.decode().then(startWhenIdle, startWhenIdle);
 })();

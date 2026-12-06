@@ -23,9 +23,9 @@
   function play(target, delay) {
     settle(target);
     const motion = target.animate([
-      {opacity: 0, transform: 'translateY(18px)'},
+      {opacity: .78, transform: 'translateY(8px)'},
       {opacity: 1, transform: 'translateY(0)'}
-    ], {duration: 520, delay, easing: 'cubic-bezier(.2,.75,.2,1)', fill: 'backwards'});
+    ], {duration: 240, delay, easing: 'cubic-bezier(.2,.75,.2,1)', fill: 'backwards'});
     const count = target.querySelector('[data-count]');
     const state = {motion, count};
     playing.set(target, state);
@@ -46,7 +46,7 @@
     count.replaceChildren(original, display);
     const start = performance.now() + delay;
     function tick(now) {
-      const progress = Math.max(0, Math.min(1, (now - start) / 1000));
+      const progress = Math.max(0, Math.min(1, (now - start) / 420));
       if (progress === 1) {
         settle(target);
         return;
@@ -72,7 +72,7 @@
       const group = target.parentElement;
       const order = group.hasAttribute('data-stagger') ? siblings.get(group) || 0 : 0;
       siblings.set(group, order + 1);
-      play(target, Math.min(order, 2) * 100);
+      play(target, Math.min(order, 2) * 32);
     }
   }
 
@@ -114,9 +114,5 @@
     }
   });
 
-  if (document.documentElement.classList.contains('intro-arrival')) {
-    window.addEventListener('frontier-entry-end', start, {once: true});
-  } else {
-    start();
-  }
+  start();
 })();

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AutomationBench · 无界前沿</title>
-<meta name="description" content="Task 002 提供 34 个候选项目的规划数据与四个模拟工作区，用于评测组合优化与跨应用执行。">
+<meta name="description" content="两道业务自动化任务覆盖季度项目组合与运营交接，考查跨应用执行和状态核对。">
 <link rel="stylesheet" href="../assets/css/site.css?v=20261206-black-grid">
-<link rel="stylesheet" href="../assets/css/edition.css?v=20261206-brand">
+<link rel="stylesheet" href="../assets/css/edition.css?v=20261207-mark">
 <link rel="stylesheet" href="../assets/css/interiors-edition.css?v=20261206-brand">
-<link rel="icon" href="../assets/images/frontier.ico">
+<link rel="icon" href="../assets/images/frontier.ico?v=20261207-mark">
 <meta name="theme-color" content="#000000">
 </head>
 <body id="top" class="edition-page">
@@ -18,10 +18,10 @@
     <a class="mast-brand" href="../index.html" aria-label="无界前沿首页"><span class="mast-symbol" aria-hidden="true"></span><span>无界前沿<small lang="en">Endless Frontier</small></span></a>
     <nav class="nav" aria-label="主导航">
       <a href='../index.html#datasets'>数据目录</a>
-      <a href='../index.html#evaluation'>模型评测</a>
       <a href='../index.html#updates'>更新记录</a>
       <a href='../index.html#about'>关于我们</a>
       <a class='nav-cta' href='../data-samples.html'>下载样例</a>
+      <a href="../en/samples/automationbench.html" hreflang="en" lang="en">English</a>
     </nav>
   </div>
 </header>
@@ -36,10 +36,10 @@
     <div class="record-cover">
     <div class="record-summary">
     <h1>AutomationBench</h1>
-    <p class="sub">Task 002 · 季度安全保障项目组合 &nbsp;·&nbsp; automationbench-demo-20261130.tar.gz</p>
-    <p class="lede">Task 002 提供 34 个候选项目的规划数据与四个模拟工作区，用于评测组合优化与跨应用执行。</p>
+    <p class="sub">Task 002 与 Task 003 · automationbench-demo-20261206.tar.gz</p>
+    <p class="lede">两道业务自动化任务覆盖季度项目组合与运营交接，考查跨应用执行和状态核对。</p>
     </div>
-    <div class="chips"><span>1 道任务</span><span>34 个候选项目</span><span>附模型结果</span></div>
+    <div class="chips"><span>2 道任务</span><span>附模型结果</span></div>
     </div>
   </div>
 </section>
@@ -52,6 +52,7 @@
         <li><a href="#input">数据输入</a></li>
         <li><a href="#task">Benchmark 任务</a></li>
         <li><a href="#grading">判分方式</a></li>
+        <li><a href="#task-003">Task 003 · 运营交接</a></li>
         <li><a href="#results">归档模型结果</a></li>
         <li><a href="#sources">来源与引用</a></li>
       </ul>
@@ -67,19 +68,21 @@
       <p class="p-body">判分器校验组合最优性、汇总数值、操作终态及无关记录的完整性。归档回执包含严格分（strict）和部分分（partial）。</p>
       
 
+      <h2 class="h2" id="task-003" data-reveal>Task 003 · 运营交接</h2>
+      <p class="p-body">处理客户迁移通知与合作伙伴 CRM 队列，更新模拟系统状态并发布交接记录。整题严格分要求 27 项业务检查全部通过。</p>
       <h2 class="h2" id="results" data-reveal>归档模型结果</h2>
       <p class="p-intro">数字为通过次数／已判作答次数。<span class="mono">—</span> 表示样例包未记录该模型的作答成绩。</p>
       <div class="score-scroll"><table class="scores">
   <thead><tr><th scope="col">统计口径</th><th scope="col">GPT-6.2-Astra</th><th scope="col">Qwen4-Max</th></tr></thead>
-  <tbody><tr><td>批次通过次数（xhigh）</td><td class="p">3/8</td><td class="p">3/8</td></tr><tr><td>随包通过轨迹</td><td class="p">1/1</td><td class="p">1/1</td></tr></tbody>
+  <tbody><tr><td>Task 002 · 批次通过次数（xhigh）</td><td class="p">3/8</td><td class="p">3/8</td></tr><tr><td>Task 003 · 本批次严格通过次数</td><td class="p">4/6</td><td>0/3</td></tr></tbody>
 </table></div>
-<p class="note">随包的两条成功轨迹，严格分与部分分均为 1.0。</p>
+<p class="note">Task 003 归档还单列一条经本版重放通过的 Qwen4-Max 历史轨迹。</p>
       
 
       <h2 class="h2" id="sources" data-reveal>来源与引用</h2>
       <dl class="rows">
-        <div class="row"><dt>样例包</dt><dd class="v"><b>automationbench-demo-20261130.tar.gz</b> · 472 KB</dd></div>
-        <div class="row"><dt>包内资料</dt><dd class="v"><span class="mono">README.md</span> · <span class="mono">task-002/manifest.json</span> · <span class="mono">task-002/cases/02/QUESTION.md</span></dd></div>
+        <div class="row"><dt>样例包</dt><dd class="v"><b>automationbench-demo-20261206.tar.gz</b> · 5.06 MB</dd></div>
+        <div class="row"><dt>包内资料</dt><dd class="v"><span class="mono">README.md</span> · <span class="mono">task-002/manifest.json</span> · <span class="mono">task-002/cases/02/QUESTION.md</span> · <span class="mono">task-003/verification/README.md</span></dd></div>
         
       </dl>
     </div>
@@ -90,12 +93,11 @@
 <footer class="site-foot">
   <div class="shell footer-inner">
     <div class="footer-identity">
-      <a class="mast-brand" href="../index.html" aria-label="无界前沿首页"><span class="frontier-mark" aria-hidden="true"></span><span>无界前沿<small lang="en">Endless Frontier</small></span></a>
+      <a class="mast-brand" href="../index.html" aria-label="无界前沿首页"><span class="mast-symbol" aria-hidden="true"></span><span>无界前沿<small lang="en">Endless Frontier</small></span></a>
       <small class="footer-copyright">© 2026 无界前沿（上海）科技有限公司 · 数据样例目录</small>
     </div>
     <nav class="footer-nav" aria-label="页脚导航">
       <a href="../index.html#datasets">数据目录</a>
-      <a href="../index.html#evaluation">模型评测</a>
       <a href="../index.html#updates">更新记录</a>
       <a id="about" href="../index.html#about">关于我们</a>
       <a href="../data-samples.html">下载样例</a>
