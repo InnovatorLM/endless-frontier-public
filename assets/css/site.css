@@ -357,13 +357,6 @@ button {
   background-image: var(--surface-grid);
   opacity: var(--entry-shade, 1);
 }
-#entry-sky {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
 /* The brand still opens out when the browser cannot create a WebGL context. */
 @media (prefers-reduced-motion: no-preference) {
   .intro-visit .hero.no-gl::after {

@@ -111,17 +111,18 @@ html[lang="en"] .intro-description { font-size: clamp(1rem, 1.35vw, 1.25rem); }
 .intro-art { position: relative; align-self: stretch; min-width: 0; pointer-events: none; }
 .intro-art .frontier-field { position: absolute; inset: 0 -12% 0 -12%; }
 
-/* The ring and its static fallback share a frame inside the hero. */
-.intro-art { pointer-events: auto; }
-.frontier-field { isolation: isolate; overflow: hidden; }
-.frontier-field canvas, .field-poster { position: absolute; inset: 0; width: 100%; height: 100%; }
-.field-poster { display: block; object-fit: contain; object-position: 50% 53%; }
-.frontier-field canvas { display: block; transform-origin: 50% 53%; }
+.frontier-field { overflow: hidden; }
+.field-video, .field-poster {
+  display: block; position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; object-position: 50% 53%;
+}
+.field-video { visibility: hidden; mix-blend-mode: screen; }
+.field-video.is-showing { visibility: visible; }
 .field-ready .field-poster { visibility: hidden; }
-.field-motion[hidden], .frontier-field #entry-sky[hidden] { display: none; }
-.frontier-field #entry-sky { pointer-events: none; }
+.field-motion[hidden] { display: none; }
 .field-motion {
   position: absolute; right: 0; bottom: clamp(12px,4vh,50px); z-index: 2;
+  pointer-events: auto;
   display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
   border: 1px solid var(--control-line); background: var(--night); color: var(--text);
 }
@@ -262,4 +263,8 @@ html[lang="en"] .intro-description { font-size: clamp(1rem, 1.35vw, 1.25rem); }
 @media (min-width: 761px) and (max-height: 600px) {
   .intro-layout { min-height: 390px; }
 }
-@media (prefers-reduced-motion: reduce) { .field-motion { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .field-motion { display: none; }
+  .field-video.is-showing { visibility: hidden; }
+  .field-ready .field-poster { visibility: visible; }
+}

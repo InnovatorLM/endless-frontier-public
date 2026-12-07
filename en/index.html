@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="../assets/css/site.css?v=20261206-black-grid">
 <link rel="stylesheet" href="../assets/css/release.css?v=20261207-history">
 <link rel="stylesheet" href="../assets/css/edition.css?v=20261207-mark">
-<link rel="stylesheet" href="../assets/css/frontier-home.css?v=20261207-difficulty">
+<link rel="stylesheet" href="../assets/css/frontier-home.css?v=20261207-video">
 <link rel="stylesheet" href="../assets/css/catalog-evaluation.css?v=20261207-disciplines">
 <link rel="stylesheet" href="../assets/css/science-tree.css?v=20261207-disciplines">
 </head>
@@ -60,14 +60,18 @@
     </div>
     <div class="intro-art">
       <div class="frontier-field" aria-hidden="true">
-        <img class="field-poster" src="../assets/images/meteor-poster-780.webp?v=20261206-fast"
-             srcset="../assets/images/meteor-poster-780.webp?v=20261206-fast 780w, ../assets/images/meteor-poster.webp?v=20261206-fast 1280w"
+        <img class="field-poster" src="../assets/images/meteor-poster-780.webp?v=20261207-hd"
+             srcset="../assets/images/meteor-poster-780.webp?v=20261207-hd 780w, ../assets/images/meteor-poster.webp?v=20261207-hd 1440w"
              sizes="(max-width: 760px) 100vw, (max-width: 1020px) and (orientation: portrait) 90vw, (max-width: 2152px) 60vw, 1280px"
-             width="1280" height="1017" alt="" fetchpriority="high">
-        <canvas id="frontier-field-canvas"></canvas>
-        <canvas id="entry-sky" hidden></canvas>
+             width="1440" height="1144" alt="" fetchpriority="high">
+        <video class="field-video" id="frontier-field-intro" data-src="../assets/images/frontier-field-intro.mp4?v=20261207-hd"
+               data-src-compact="../assets/images/frontier-field-intro-compact.mp4?v=20261207-hd"
+               muted playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
+        <video class="field-video" id="frontier-field-video" data-src="../assets/images/frontier-field-loop.mp4?v=20261207-hd"
+               data-src-compact="../assets/images/frontier-field-loop-compact.mp4?v=20261207-hd"
+               muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback></video>
       </div>
-      <button class="field-motion" type="button" aria-controls="frontier-field-canvas" aria-label="Pause particle animation" title="Pause particle animation" hidden><span aria-hidden="true"></span></button>
+      <button class="field-motion" type="button" aria-controls="frontier-field-intro frontier-field-video" aria-label="Pause particle animation" title="Pause particle animation" hidden><span aria-hidden="true"></span></button>
     </div>
   </div>
 </section>
@@ -747,8 +751,8 @@
   </div>
 </footer>
 
-<script src="../assets/js/frontier-home.js?v=20261207-perf" defer></script>
-<script src="../assets/js/frontier-field.js?v=20261207-perf" defer></script>
+<script src="../assets/js/frontier-home.js?v=20261207-video" defer></script>
+<script src="../assets/js/frontier-field.js?v=20261207-hd" defer></script>
 <script src="../assets/js/catalog-index.js?v=20261207-disciplines" defer></script>
 <script src="../assets/js/catalog-evaluation.js?v=20261207-picker" defer></script>
 <script src="../assets/js/scroll-motion.js?v=20261206-fast" defer></script>
